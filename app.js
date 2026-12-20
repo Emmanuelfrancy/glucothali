@@ -9,7 +9,8 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const STORAGE_KEY = 'glucothali.personal.v1';
-  const PUBLIC_URL = 'https://glucothali-br3nvb.freebuff.site';
+  const PUBLIC_URL = 'https://emmanuelfrancy.github.io/glucothali/';
+  const CFG = window.GT_CONFIG || {};
 
   const el = {
     search: $('#search'), regionChips: $('#regionChips'), dishList: $('#dishList'), presetChips: $('#presetChips'),
@@ -996,7 +997,36 @@
     if (e.key === 'Escape') hideTooltip();
   });
 
+  /* Support tip and contact buttons — shown only when site-config.js has a link or email. */
+  function initSupport() {
+    const sec = $('#support');
+    if (!sec) return;
+    const supUrl = String(CFG.supportUrl || '').trim();
+    const em = String(CFG.contactEmail || '').trim();
+    let show = false;
+    if (supUrl) {
+      const card = $('#supportTip'), link = $('#supportTipLink');
+      if (card && link) {
+        link.href = supUrl;
+        link.textContent = String(CFG.supportLabel || '').trim() || 'Support GlucoThali';
+        card.hidden = false;
+        show = true;
+      }
+    }
+    if (em) {
+      const card = $('#supportContact'), link = $('#supportContactLink');
+      if (card && link) {
+        link.href = 'mailto:' + em + '?subject=' + encodeURIComponent('GlucoThali');
+        link.textContent = 'Email ' + em;
+        card.hidden = false;
+        show = true;
+      }
+    }
+    sec.hidden = !show;
+  }
+
   function boot() {
+    initSupport();
     el.statDishes.textContent = DISHES.length;
     syncPersonalControls();
     renderMed();

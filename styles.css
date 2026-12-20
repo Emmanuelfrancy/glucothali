@@ -459,6 +459,33 @@ img, svg { display: block; }
   border: 1px solid rgba(217, 138, 0, .28); font-size: 13.5px; color: #5b4520; line-height: 1.6;
 }
 
+/* ---------- support / work with us ---------- */
+.support { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 20px 28px 10px; }
+.support .section-head { margin-bottom: 18px; }
+.support-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+.support-card {
+  background: var(--paper); border: 1px solid rgba(34, 19, 15, .08); border-radius: var(--radius);
+  padding: 26px 26px 28px; box-shadow: var(--shadow-soft);
+}
+.support-card h3 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+.support-card p { font-size: 14.5px; color: #5a463e; margin-bottom: 16px; }
+.support-card .btn { display: inline-flex; }
+
+/* ---------- legal pages (privacy / terms) ---------- */
+.legal-wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 26px 24px 40px; }
+.legal-wrap h1 { font-size: clamp(38px, 6vw, 54px); margin: 10px 0 6px; }
+.legal-date { font-size: 13.5px; color: var(--muted); margin-bottom: 20px; }
+.legal-wrap h2 { font-size: 22px; margin: 28px 0 8px; }
+.legal-wrap p, .legal-wrap li { font-size: 15px; color: #4a372f; line-height: 1.65; }
+.legal-wrap ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 6px; }
+.legal-wrap a { color: var(--saffron-dark); text-decoration: underline; text-underline-offset: 2px; }
+.legal-wrap code { background: rgba(34, 19, 15, .07); padding: 1px 5px; border-radius: 5px; font-size: 13px; }
+.legal-box {
+  padding: 16px 20px; border-radius: 18px; background: rgba(255, 182, 39, .16);
+  border: 1px solid rgba(217, 138, 0, .28); font-size: 14px; color: #5b4520; line-height: 1.6; margin-bottom: 6px;
+}
+.footer-note a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; font-weight: 600; }
+
 /* ---------- footer ---------- */
 .footer {
   position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 34px 28px 44px;
@@ -574,7 +601,8 @@ img, svg { display: block; }
   .nav { padding: 12px 18px; }
   .nav-links { display: none; }
   .nav-cta { margin-left: auto; }
-  .hero, .builder, .presets, .personal, .how, .footer { padding-left: 18px; padding-right: 18px; }
+  .hero, .builder, .presets, .personal, .how, .support, .footer { padding-left: 18px; padding-right: 18px; }
+  .legal-wrap { padding-left: 18px; padding-right: 18px; }
   .photo { padding: 0 18px; }
   .photo-card { padding: 24px 18px; border-radius: 26px; }
   .hero-art { min-height: 450px; }
