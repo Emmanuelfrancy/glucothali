@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GlucoThali by Emmanuel Francis — See how your meal hits your blood sugar</title>
+  <meta name="author" content="Emmanuel Francis">
+  <meta name="description" content="Snap a photo of your plate or pick any meal from 160 dishes across 18 cuisines. See carbs, calories, protein, fibre and sugar, your estimated 2-hour blood sugar curve, and swaps to flatten the spike. Created by Emmanuel Francis.">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="GlucoThali">
+  <meta property="og:title" content="GlucoThali by Emmanuel Francis — See how your meal hits your blood sugar">
+  <meta property="og:description" content="Idli-sambar, a burger, sushi, shawarma, jollof rice or fish and chips… pick your plate, see the 2-hour sugar curve, then swap it and watch the spike fall. Created by Emmanuel Francis.">
+  <meta property="og:site_name" content="GlucoThali by Emmanuel Francis">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://emmanuelfrancy.github.io/glucothali/">
+  <link rel="canonical" href="https://emmanuelfrancy.github.io/glucothali/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23F26B1D'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23FFF3DC'/%3E%3Cpath d='M14 36c6-2 8-14 18-14s12 12 18 14' fill='none' stroke='%23C8304A' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800;9..144,900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=13">
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="blob blob-c"></div>
+  </div>
+
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="GlucoThali home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="38" height="38"><circle cx="32" cy="32" r="30" fill="#F26B1D"/><circle cx="32" cy="32" r="21" fill="#FFF3DC"/><path d="M13 37c6-2 8-15 19-15s13 13 19 15" fill="none" stroke="#C8304A" stroke-width="5" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-text">Gluco<span>Thali</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#photo">Photo check</a>
+      <a href="#builder">Build a thali</a>
+      <a href="#share">Share card</a>
+      <a href="#personalise">Personalise</a>
+      <a href="#how">How it works</a>
+    </nav>
+    <a class="btn primary small nav-cta" href="#builder">Check my plate</a>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="dot"></span> Indian, Western &amp; world plates</span>
+        <h1>See your <span class="hl">sugar spike</span> before the first bite.</h1>
+        <p class="lede">Snap a photo of your plate. Or pick idli-sambar, a burger, sushi, shawarma or jollof rice from 18 cuisines. See carbs, calories, protein, fibre and sugar, watch your 2-hour curve, then swap it — and watch the spike fall.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#photo">📷 Photo your plate</a>
+          <a class="btn ghost" href="#builder">Build your thali <span aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="GlucoThali.apk" download="GlucoThali.apk">📱 Get the Android app</a>
+        </div>
+        <ul class="hero-stats">
+          <li><b id="statDishes">160+</b><span>dishes from 18 cuisines</span></li>
+          <li><b>18</b><span>regional kitchens</span></li>
+          <li><b>2 hrs</b><span>sugar forecast</span></li>
+          <li><b>10 sec</b><span>share card</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-1"></div>
+        <div class="orbit orbit-2"></div>
+        <div class="hero-card">
+          <div class="hc-top"><span class="hc-brand">🍛 GlucoThali</span><span class="hc-tag">SUGAR REPORT</span></div>
+          <div class="hc-meal">Idli-Sambar</div>
+          <div class="hc-sub">Tamil Nadu · 3 items · 3 idlis</div>
+          <div class="hc-chart">
+            <svg viewBox="0 0 420 170" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="hcFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFB627" stop-opacity=".55"/>
+                  <stop offset="100%" stop-color="#FFB627" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="hcStroke" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#FFD166"/>
+                  <stop offset="100%" stop-color="#FF6B2C"/>
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="118" x2="420" y2="118" stroke="rgba(255,255,255,.25)" stroke-dasharray="4 6"/>
+              <path d="M0 168 C 40 164 62 152 86 122 C 112 90 132 38 168 38 C 204 38 222 98 258 126 C 288 150 334 164 420 168 L420 170 L0 170 Z" fill="url(#hcFill)"/>
+              <path class="hc-line" d="M0 168 C 40 164 62 152 86 122 C 112 90 132 38 168 38 C 204 38 222 98 258 126 C 288 150 334 164 420 168" fill="none" stroke="url(#hcStroke)" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="168" cy="38" r="8" fill="#FFB627" stroke="#2a141c" stroke-width="3"/>
+            </svg>
+          </div>
+          <div class="hc-row">
+            <span class="hc-pill medium">🟠 Medium spike</span>
+            <span class="hc-peak">+39 <small>mg/dL peak</small></span>
+          </div>
+        </div>
+        <div class="float-chip chip-a">🥛 Add curd <b>−11%</b></div>
+        <div class="float-chip chip-b">🥦 Veg first <b>−18%</b></div>
+        <div class="float-chip chip-c">🌾 Swap to millets <b>−20%</b></div>
+      </div>
+    </section>
+
+    <!-- ============ PRESETS ============ -->
+    <section class="presets" aria-label="Quick-start meals">
+      <span class="presets-label">Or start with a plate you know</span>
+      <div class="preset-chips" id="presetChips"></div>
+    </section>
+
+    <!-- ============ PHOTO CHECK ============ -->
+    <section id="photo" class="photo" aria-labelledby="photoTitle">
+      <div class="photo-card">
+        <div class="photo-copy">
+          <span class="eyebrow"><span class="dot"></span> New · Photo check</span>
+          <h2 class="section-title" id="photoTitle">Snap your plate. <span class="hl">See the numbers.</span></h2>
+          <p class="section-lede">Take a photo of one dish. The photo reader runs on your device, so your photo is not uploaded. It guesses the dish and shows <b>carbs, calories, protein, fibre and sugar</b> — then draws the 2-hour curve and swaps for that dish.</p>
+          <div class="photo-actions">
+            <label class="btn primary photo-btn">📷 Take photo<input id="photoCamera" type="file" accept="image/*" capture="environment" hidden></label>
+            <label class="btn ghost photo-btn">🖼 Choose photo<input id="photoFile" type="file" accept="image/*" hidden></label>
+          </div>
+          <p class="photo-fine">One dish per photo works best. The first photo downloads the food reader (about 35 MB) and needs internet. The guess is not always right — change the dish or portion if needed.</p>
+        </div>
+        <div class="photo-stage" id="photoStage">
+          <div class="photo-placeholder" id="photoPlaceholder"><span aria-hidden="true">📸</span><b>Your photo appears here</b><small>Then you get 5 numbers: carbs, calories, protein, fibre and sugar.</small></div>
+          <div class="photo-preview" id="photoPreview" hidden><img id="photoImg" alt="Your food photo"></div>
+          <div class="photo-status" id="photoStatus" aria-live="polite"></div>
+          <div class="photo-result" id="photoResult" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BUILDER ============ -->
+    <section id="builder" class="builder">
+      <div class="panel library">
+        <div class="panel-head">
+          <span class="step">1</span>
+          <div>
+            <h2>Pick your dishes</h2>
+            <p>Search by name or filter by region. Tap <b>+ Add</b> to put it on your thali.</p>
+          </div>
+        </div>
+        <div class="search-row">
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input id="search" type="search" placeholder="Search idli, burger, sushi, shawarma…" autocomplete="off" aria-label="Search dishes">
+          </label>
+          <div class="chips" id="regionChips" role="tablist" aria-label="Region filter"></div>
+        </div>
+        <div id="dishList" class="dish-list"></div>
+      </div>
+
+      <div class="stack">
+        <div class="panel tray">
+          <div class="panel-head">
+            <span class="step">2</span>
+            <div>
+              <h2>Your thali</h2>
+              <p>Set portions to match your plate. One unit = the serving shown.</p>
+            </div>
+            <button id="clearTray" class="link-btn" type="button">Clear plate</button>
+          </div>
+          <div id="trayItems"></div>
+          <div id="trayTotals" class="totals"></div>
+        </div>
+
+        <div class="panel result" id="resultPanel">
+          <div class="panel-head">
+            <span class="step">3</span>
+            <div>
+              <h2>Your 2-hour sugar curve</h2>
+              <p id="resultSub">Estimated from the carbs, fibre, protein and fat on your plate.</p>
+            </div>
+          </div>
+          <div class="result-top">
+            <div id="ratingBadge" class="rating-badge"></div>
+            <div id="metrics" class="metrics"></div>
+          </div>
+          <div class="chart-wrap" id="chartWrap">
+            <div id="chart"></div>
+            <div id="tooltip" class="tooltip" hidden></div>
+          </div>
+          <div class="chart-legend" id="chartLegend"></div>
+          <div id="targetNote" class="target-note" hidden></div>
+        </div>
+
+        <div class="panel swaps">
+          <div class="panel-head">
+            <span class="step">4</span>
+            <div>
+              <h2>Swap it</h2>
+              <p>Tap a tweak. The dashed line is your plate before the swaps. The solid line is after.</p>
+            </div>
+            <button id="undoSwaps" class="link-btn" type="button">Undo all</button>
+          </div>
+          <div id="swapList" class="swap-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SHARE ============ -->
+    <section id="share" class="share">
+      <div class="share-copy">
+        <span class="eyebrow"><span class="dot"></span> Made for the feed</span>
+        <h2 class="section-title">Your plate, <span class="hl">Wrapped.</span></h2>
+        <p class="section-lede">A bold card with your meal, your curve and your spike score — ready for Instagram, WhatsApp and LinkedIn. Add your swaps and the card shows how far the spike fell.</p>
+        <div class="format-toggle" role="tablist" aria-label="Card format">
+          <button type="button" class="fmt active" data-format="portrait">Portrait <small>4:5 · Instagram, WhatsApp</small></button>
+          <button type="button" class="fmt" data-format="wide">Wide <small>1.9:1 · LinkedIn, X</small></button>
+        </div>
+        <div class="share-actions">
+          <button type="button" class="btn primary" id="btnDownload">⬇ Download card</button>
+          <button type="button" class="btn dark" id="btnShare">📤 Share</button>
+        </div>
+        <div class="caption-actions">
+          <button type="button" class="btn ghost small" id="btnCopyLinkedIn">Copy LinkedIn caption</button>
+          <button type="button" class="btn ghost small" id="btnCopyWhatsApp">Copy WhatsApp text</button>
+        </div>
+        <p class="share-note" id="shareNote">The card updates as you change your thali, portions and swaps.</p>
+      </div>
+      <div class="share-preview">
+        <div class="canvas-frame" id="canvasFrame">
+          <canvas id="cardCanvas" width="1080" height="1350" aria-label="Shareable GlucoThali meal card"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PERSONALISE ============ -->
+    <section id="personalise" class="personal">
+      <div class="section-head">
+        <span class="eyebrow"><span class="dot"></span> Optional</span>
+        <h2 class="section-title">Make it <span class="hl">yours.</span></h2>
+        <p class="section-lede">Everyone's sugar responds a little differently. Set your fasting level and response, upload readings from a CGM or glucometer, and tell us about your medicine. The curves, swaps, guidance and share card then fit you.</p>
+      </div>
+      <div class="personal-grid">
+        <div class="panel personal-card med-card">
+          <h3>Your diabetes medicine</h3>
+          <p class="personal-text">Pick what you take. It does not change the sugar estimate — medicine works differently in every body and timing matters. It changes the target and the safety advice you see.</p>
+          <div class="med-chips" id="medChips" role="radiogroup" aria-label="Diabetes medicine"></div>
+          <div class="med-note" id="medNote" aria-live="polite"></div>
+        </div>
+        <div class="panel personal-card">
+          <h3>Manual tune</h3>
+          <label class="field">
+            <span>Fasting / before-meal glucose <b id="fastingVal">95</b> mg/dL</span>
+            <input id="fastingRange" type="range" min="70" max="140" step="1" value="95" aria-label="Fasting glucose in mg/dL">
+            <span class="field-hint">A normal fasting level is about 70–99 mg/dL.</span>
+          </label>
+          <label class="field">
+            <span>Your sugar response <b id="sensVal">Typical ×1.00</b></span>
+            <input id="sensRange" type="range" min="0.6" max="1.6" step="0.05" value="1" aria-label="Sugar response factor">
+            <span class="field-hint">Gentle ×0.6 &nbsp;·&nbsp; Typical ×1.0 &nbsp;·&nbsp; Strong ×1.6</span>
+          </label>
+          <div class="personal-actions">
+            <button type="button" class="btn dark small" id="btnApplyManual">Use these numbers</button>
+            <button type="button" class="link-btn" id="btnResetPersonal">Reset to typical adult</button>
+          </div>
+        </div>
+        <div class="panel personal-card">
+          <h3>Upload CGM or glucometer readings</h3>
+          <p class="personal-text">A CSV or text file with one reading per row: <code>2026-12-17 08:30,118</code>. mg/dL and mmol/L both work. We estimate your fasting level and how strongly you respond.</p>
+          <div class="upload-row">
+            <label class="btn dark small upload-btn">
+              📁 Choose file
+              <input id="cgmFile" type="file" accept=".csv,.txt,text/csv,text/plain" hidden>
+            </label>
+            <button type="button" class="btn ghost small" id="btnSampleCgm">Try sample CGM data</button>
+          </div>
+          <div id="cgmStatus" class="cgm-status" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="personal-banner" id="personalBanner"></div>
+    </section>
+
+    <!-- ============ HOW ============ -->
+    <section id="how" class="how">
+      <div class="section-head">
+        <span class="eyebrow"><span class="dot"></span> Under the hood</span>
+        <h2 class="section-title">Simple model. <span class="hl">Honest limits.</span></h2>
+      </div>
+      <div class="how-grid">
+          <div class="how-card">
+          <span class="how-num">01</span>
+          <h3>Carbs in, at their own pace</h3>
+          <p>Each dish brings carbs, fibre, protein, fat and a glycemic index. High-GI carbs release fast. Fibre, protein and fat slow the release. A personal response factor scales how hard your body reacts. The same numbers give an estimate of calories (4 kcal per g of carbs and protein, 9 kcal per g of fat) and total sugars (added sugar plus natural milk, fruit and vegetable sugars).</p>
+        </div>
+        <div class="how-card">
+          <span class="how-num">02</span>
+          <h3>Two hours, minute by minute</h3>
+          <p>A small two-compartment model puts sugar into the blood at the gut's pace and clears it at a steady rate. The peak rise sets your rating: low under 30 mg/dL, medium up to 48, high above.</p>
+        </div>
+        <div class="how-card">
+          <span class="how-num">03</span>
+          <h3>Swaps that change the maths</h3>
+          <p>Every swap changes real inputs: a lower-GI grain, a smaller portion, an extra bowl of curd, a walk. Nothing is a fixed discount — the curve is recalculated each time.</p>
+        </div>
+      </div>
+      <div class="disclaimer">
+        <b>Important:</b> GlucoThali gives educational estimates for general meals. It is not a medical device and does not diagnose, treat or replace advice from your doctor. Real spikes depend on your body, medicines, activity, sleep and the exact recipe. Never change diabetes treatment based on this site.
+      </div>
+      <div class="sources">
+        <b>Where the data comes from</b>
+        <ul>
+          <li><b>Dishes &amp; portions:</b> Indian values are typical home-style recipes; Western values come from <a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener">USDA FoodData Central</a> and brand nutrition pages (McDonald's, USDA FNDDS).</li>
+          <li><b>Glycemic index:</b> <a href="https://glycemicindex.com/" target="_blank" rel="noopener">University of Sydney GI database</a> and the ICMR–NIN <a href="https://nin.res.in/dietaryguidelines/pdfjs/locale/DGI_2024.pdf" target="_blank" rel="noopener">Dietary Guidelines for Indians 2024</a>.</li>
+          <li><b>Targets &amp; low blood sugar:</b> <a href="https://diabetes.org/living-with-diabetes/hypoglycemia-low-blood-glucose/symptoms-treatment" target="_blank" rel="noopener">American Diabetes Association</a> (targets, signs of a low, 15-15 rule) and <a href="https://idf.org/media/uploads/2025/04/IDF_Rec_2025.pdf" target="_blank" rel="noopener">International Diabetes Federation 2025</a>.</li>
+          <li><b>Calories:</b> estimated per dish from carbs, protein and fat with the standard 4 / 4 / 9 rule (Atwater factors). Real recipes vary, so treat the number as a guide, not a label.</li>
+          <li><b>Sugars:</b> estimated total sugars per serving (added sugar plus natural milk, fruit and vegetable sugars), from typical recipes. These are estimates, not lab labels.</li>
+          <li><b>Photo check:</b> a food image model (fine-tuned on Food-101, 101 dish types) runs in your browser and guesses the dish. Your photo is not uploaded. Nutrition comes from this site's dish table. The model does not see portion size — set portions in “Your thali”. It is a guess, not a measurement.</li>
+          <li><b>Medicine notes:</b> NICE / BNF and NHS guidance on metformin, sulfonylureas and insulin.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ SUPPORT / WORK WITH US (shown only when site-config.js has a link or email) ============ -->
+    <section id="support" class="support" aria-labelledby="supportTitle" hidden>
+      <div class="section-head">
+        <span class="eyebrow"><span class="dot"></span> Keep it free</span>
+        <h2 class="section-title" id="supportTitle">Support GlucoThali. <span class="hl">Or work with us.</span></h2>
+        <p class="section-lede">GlucoThali is free, has no ads, and keeps your data on your device. If it helped you, you can tip the maker. Dietitians, clinics, gyms and teams can ask about using it with their people.</p>
+      </div>
+      <div class="support-grid">
+        <div class="support-card" id="supportTip" hidden>
+          <h3>💛 Send a tip</h3>
+          <p>A small gift keeps the site free and pays for the servers and data checks. It is a gift, not a payment for medical advice.</p>
+          <a class="btn primary" id="supportTipLink" href="#" target="_blank" rel="noopener">Support GlucoThali</a>
+        </div>
+        <div class="support-card" id="supportContact" hidden>
+          <h3>🤝 Work with us</h3>
+          <p>For clinics, dietitians, gyms, schools and companies: ask about a custom version, a talk or a workshop. We do not give medical advice or sell your data.</p>
+          <a class="btn dark" id="supportContactLink" href="#">Email us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <span class="brand-text">Gluco<span>Thali</span></span>
+      <p>See your thali before you eat it.</p>
+      <p class="footer-credit">Created by <b>Emmanuel Francis</b></p>
+    </div>
+    <p class="footer-note">Educational estimates only · Not medical advice · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="GlucoThali.apk" download="GlucoThali.apk">Android app</a> · Made with 🧡 for kitchens everywhere</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js?v=13"></script>
+  <script src="engine.js?v=13"></script>
+  <script src="card.js?v=13"></script>
+  <script src="site-config.js?v=13"></script>
+  <script src="app.js?v=13"></script>
+</body>
+</html>
