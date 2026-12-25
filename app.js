@@ -561,7 +561,7 @@
       if (el.chartModeBtn) el.chartModeBtn.hidden = true;
       if (el.chart) el.chart.hidden = false;
     } else {
-      el.resultSub.textContent = 'Model estimate from the carbs, fibre, protein and fat on your plate — not a measurement. The peak is a range, about +' + lo + ' to +' + hi + ' mg/dL (±30%). It has not been checked against your own meter. Hover the curve to read any minute.';
+      el.resultSub.textContent = 'Model estimate, not a measurement. Peak range about +' + lo + ' to +' + hi + ' mg/dL (±30%). Not checked against your meter. Hover the curve for any minute.';
       el.metrics.innerHTML = `
         <div class="metric"><b>${riseTxt}<small>mg/dL</small></b><span>Peak rise</span><small class="m-range">range +${lo} to +${hi}</small></div>
         <div class="metric"><b>${cur.peakTime}<small>min</small></b><span>Peak time</span></div>
@@ -1251,7 +1251,7 @@
     drawCardNow();
   }));
   $('#btnDownload').addEventListener('click', downloadCard);
-  if ($('#btnIphone')) $('#btnIphone').addEventListener('click', showIphoneGuide);
+  if ($('#btnIphone')) $('#btnIphone').addEventListener('click', (e) => { e.preventDefault(); showIphoneGuide(); });
   if ($('#footerIphone')) $('#footerIphone').addEventListener('click', (e) => { e.preventDefault(); showIphoneGuide(); });
   $('#btnShare').addEventListener('click', shareCard);
   $('#btnCopyLinkedIn').addEventListener('click', () => copyText(captionLinkedIn(), 'LinkedIn caption copied — paste it with your card'));

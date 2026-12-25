@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800;9..144,900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=36">
+  <link rel="stylesheet" href="styles.css?v=37">
 </head>
 <body>
   <div class="bg-decor" aria-hidden="true">
@@ -61,7 +61,7 @@
           <a class="btn primary" href="#photo">📷 Photo your plate</a>
           <a class="btn ghost" href="#builder">Build your thali <span aria-hidden="true">→</span></a>
           <a class="btn ghost" href="GlucoThali.apk" download="GlucoThali.apk">📱 Get the Android app</a>
-          <button class="btn ghost" type="button" id="btnIphone">🍎 Get the iPhone app</button>
+          <a class="btn ghost" href="#guide" id="btnIphone">🍎 Get the iPhone app</a>
         </div>
         <ul class="hero-stats">
           <li><b id="statDishes">1011</b><span>dishes, drinks &amp; snacks</span></li>
@@ -122,7 +122,7 @@
           <span class="eyebrow"><span class="dot"></span> New · Photo check</span>
           <h2 class="section-title" id="photoTitle">Snap your plate. <span class="hl">See the numbers.</span></h2>
           <p class="section-lede">Take a photo of one dish. The photo reader runs on your device, so your photo is not uploaded. It shows how sure it is and lists other likely dishes to pick from.</p>
-          <div class="photo-warn"><b>Read this first.</b> The food reader is about <b>90 MB</b>. It downloads once, only when you take your first photo, so use Wi-Fi if you can. It knows only <b>101 world dishes</b> from the Food-101 set, such as pizza, burger, sushi, salad, curry, soup and cake. It <b>cannot recognise idli, dosa, sambar, puttu, biryani or most Indian dishes</b>. For those, pick the dish from the list below.</div>
+          <div class="photo-warn"><b>Read this first.</b> The food reader is about <b>90 MB</b>. It downloads once, only when you take your first photo, so use Wi-Fi if you can. It knows only <b>101 common world dishes</b>, such as pizza, burger, sushi, salad, curry, soup and cake. It <b>cannot recognise idli, dosa, sambar, puttu, biryani or most Indian dishes</b>. For those, pick the dish from the list below.</div>
           <div class="photo-actions">
             <label class="btn primary photo-btn">📷 Take photo<input id="photoCamera" type="file" accept="image/*" capture="environment" hidden></label>
             <label class="btn ghost photo-btn">🖼 Choose photo<input id="photoFile" type="file" accept="image/*" hidden></label>
@@ -233,6 +233,7 @@
             <div id="tooltip" class="tooltip" hidden></div>
           </div>
           <button type="button" id="chartModeBtn" class="chart-mode-btn" hidden aria-pressed="false">🧊 3D view</button>
+          <p class="chart-note">Low under 30 · Medium up to 48 · High above 48 mg/dL · peak about ±30%.</p>
           <div class="chart-legend" id="chartLegend"></div>
           <div id="targetNote" class="target-note" hidden></div>
         </div>
@@ -290,7 +291,7 @@
           <h3>Your body (man / woman)</h3>
           <p class="personal-text">Men and women handle sugar a little differently. Pick one to see what helps. It does not change your sugar numbers.</p>
           <details class="fold small"><summary>Why this matters</summary>
-            <p class="personal-text">Before menopause, women are often a little more insulin sensitive than men of the same age and fitness. But after a meal, women more often show a higher sugar rise. Men usually have more muscle, which takes sugar out of the blood, but men also more often store fat around the organs, which raises insulin resistance. Men more often have high fasting sugar. Women more often have high sugar after a meal or a glucose drink. Women's sugar can also shift with the monthly cycle, pregnancy and menopause. PCOS raises diabetes risk. These are averages: your own readings matter more than your sex.</p>
+            <p class="personal-text">Women are often a little more insulin sensitive before menopause, but often show a higher rise after a meal. Men usually have more muscle, which uses sugar, but more often store fat around organs, which raises insulin resistance. Women's sugar can shift with the cycle, pregnancy and menopause. PCOS raises diabetes risk. These are averages: your own readings matter more than sex.</p>
           </details>
           <div class="med-chips" id="bodyChips" role="radiogroup" aria-label="Body type"></div>
           <div class="body-note med-note" id="bodyNote" aria-live="polite"></div>
@@ -351,7 +352,7 @@
             <li><b>Set the portion.</b> In <b>Your thali</b>, use − and +. One unit is the serving shown.</li>
             <li><b>Read your curve.</b> <b>Your 2-hour sugar curve</b> shows a Low, Medium or High spike and the peak rise. You also see carbs, calories, protein, fibre and sugar. (Tap the 🧊 3D view button above the curve to see it in 3D. The numbers do not change.)</li>
             <li><b>Try a swap.</b> Tap <b>Apply</b> on any swap (curd, salad, veg first, half portion, a 15-minute walk). Watch the peak fall. Tap <b>Undo all</b> to go back.</li>
-            <li><b>Photo check (optional).</b> Tap <b>Photo your plate</b> and take a photo of one dish. The first photo asks before it downloads the food reader (about 90 MB), then guesses the dish. It knows only 101 world dishes (Food-101) and cannot recognise idli, dosa, sambar, biryani or most Indian dishes. For those, pick the dish from the list.</li>
+            <li><b>Photo check (optional).</b> Tap <b>Photo your plate</b> and take a photo of one dish. The first photo asks before it downloads the food reader (about 90 MB), then guesses the dish. It knows only 101 common world dishes and cannot recognise idli, dosa, sambar, biryani or most Indian dishes. For those, pick the dish from the list.</li>
             <li><b>Share.</b> In <b>Your plate, Wrapped</b>, pick Portrait or Wide, then tap <b>Download card</b> or <b>Share</b>.</li>
           </ol>
         </div>
@@ -393,13 +394,13 @@
           <div class="how-card">
           <span class="how-num">01</span>
           <h3>Carbs in, at their own pace</h3>
-          <p>Each dish brings carbs, fibre, protein, fat and a glycemic index. High-GI carbs release fast. Fibre, protein and fat slow the release. A personal response factor scales how hard your body reacts. The same numbers give an estimate of calories (4 kcal per g of carbs and protein, 9 kcal per g of fat) and total sugars (added sugar plus natural milk, fruit and vegetable sugars).</p>
+          <p>Each dish brings carbs, fibre, protein, fat and a glycemic index. High-GI carbs raise sugar fast; fibre, protein and fat slow it. Your personal response factor scales the rise. Calories (4 kcal/g carbs and protein, 9 kcal/g fat) and total sugars come from the same numbers.</p>
         </div>
         <div class="how-card">
           <span class="how-num">02</span>
           <h3>Two hours, minute by minute</h3>
           <p>A small two-compartment model puts sugar into the blood at the gut's pace and clears it at a steady rate. The peak rise sets your rating: low under 30 mg/dL, medium up to 48, high above.</p>
-          <p><b>How accurate is it?</b> We have not yet checked this model against real glucometer or CGM readings meal by meal. Treat the peak as a rough guide, not a number: the app shows a range of about ±30% around the peak. Test your own meals with your meter to learn your real response.</p>
+          <p><b>How accurate is it?</b> Not yet checked against real meter or CGM readings. Treat the peak as a rough guide: about ±30%. Test your own meals with your meter.</p>
         </div>
         <div class="how-card">
           <span class="how-num">03</span>
@@ -444,15 +445,15 @@
               <button type="button" class="btn ghost small" id="btnCopyUpi">Copy</button>
             </div>
             <p class="upi-name" id="upiNameText"></p>
-            <a class="btn primary" id="supportTipLink" href="#">Pay with any UPI app</a>
+            <a class="btn primary" id="supportTipLink" href="#support">Pay with any UPI app</a>
             <p class="upi-hint">On a phone, the button opens GPay, PhonePe, Paytm or your bank app. On a computer, copy the UPI ID and paste it in your UPI app.</p>
           </div>
-          <a class="btn primary" id="supportLinkUrl" href="#" target="_blank" rel="noopener" hidden>Support GlucoThali</a>
+          <a class="btn primary" id="supportLinkUrl" href="#support" target="_blank" rel="noopener" hidden>Support GlucoThali</a>
         </div>
         <div class="support-card" id="supportContact" hidden>
           <h3>🤝 Work with us</h3>
           <p>For clinics, dietitians, gyms, schools and companies: ask about a custom version, a talk or a workshop. We do not give medical advice or sell your data.</p>
-          <a class="btn dark" id="supportContactLink" href="#">Email us</a>
+          <a class="btn dark" id="supportContactLink" href="#support">Email us</a>
         </div>
       </div>
     </section>
@@ -464,7 +465,7 @@
       <p>See your thali before you eat it.</p>
       <p class="footer-credit">Created by <b>Emmanuel Francis</b></p>
     </div>
-    <p class="footer-note">Educational estimates only · Not medical advice · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="GlucoThali.apk" download="GlucoThali.apk">Android app</a> · <button type="button" class="footer-link" id="footerIphone">iPhone app</button> · Made with 🧡 for kitchens everywhere</p>
+    <p class="footer-note">Educational estimates only · Not medical advice · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="GlucoThali.apk" download="GlucoThali.apk">Android app</a> · <a href="#guide" class="footer-link" id="footerIphone">iPhone app</a> · Made with 🧡 for kitchens everywhere</p>
     <details class="fold small install-steps"><summary>How to install the app (Android and iPhone)</summary>
       <p><b>Android:</b> tap “Android app” to download GlucoThali.apk, open the file, and if Android asks, allow “Install unknown apps” for your browser, then tap Install. You can also open the site in Chrome, tap the menu (3 dots), then “Install app” or “Add to Home screen”. The app is not on Google Play yet.</p>
       <p><b>iPhone:</b> open the site in Safari, tap Share, then “Add to Home Screen”, then Add. Apple does not allow a direct app file from a website.</p>
@@ -482,11 +483,11 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=36"></script>
-  <script src="engine.js?v=36"></script>
-  <script src="card.js?v=36"></script>
-  <script src="site-config.js?v=36"></script>
-  <script src="app.js?v=36"></script>
-  <script type="module" src="gt3d.js?v=36"></script>
+  <script src="data.js?v=37"></script>
+  <script src="engine.js?v=37"></script>
+  <script src="card.js?v=37"></script>
+  <script src="site-config.js?v=37"></script>
+  <script src="app.js?v=37"></script>
+  <script type="module" src="gt3d.js?v=37"></script>
 </body>
 </html>

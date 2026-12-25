@@ -825,3 +825,5 @@ body.has-3d-hero .hero-card, body.has-3d-hero .orbit { opacity: 0.25; }
 @media (max-width: 760px) {
   .chart3d { height: 250px; }
 }
+
+.chart-note { margin: 6px 0 0; font-size: 12px; color: var(--muted, #6b6b6b); }
