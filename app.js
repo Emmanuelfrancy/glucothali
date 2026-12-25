@@ -22,6 +22,7 @@
     trayItems: $('#trayItems'), trayTotals: $('#trayTotals'), clearTray: $('#clearTray'),
     ratingBadge: $('#ratingBadge'), metrics: $('#metrics'), chart: $('#chart'), chartWrap: $('#chartWrap'),
     tooltip: $('#tooltip'), chartLegend: $('#chartLegend'), swapList: $('#swapList'), undoSwaps: $('#undoSwaps'),
+    chart3d: $('#chart3d'), chart3dCanvas: $('#chart3dCanvas'), chartModeBtn: $('#chartModeBtn'),
     resultSub: $('#resultSub'),
     canvas: $('#cardCanvas'), canvasFrame: $('#canvasFrame'),
     fastingRange: $('#fastingRange'), sensRange: $('#sensRange'), fastingVal: $('#fastingVal'), sensVal: $('#sensVal'),
@@ -147,7 +148,9 @@
 
   const state = {
     items: [], active: new Set(), search: '', region: 'All', limit: 40,
-    personal: loadPersonal(), cardFormat: 'portrait', ev: null, chart: null, hoverT: null, photo: null
+    personal: loadPersonal(), cardFormat: 'portrait', ev: null, chart: null, hoverT: null, photo: null,
+    view3d: (function(){ try { return localStorage.getItem('glucothali.view3d.v1') !== '0'; } catch(e){ return true; } })(),
+    three: false
   };
 
   /* ---------------- personalisation storage ---------------- */
@@ -554,6 +557,9 @@
       el.chartLegend.innerHTML = '';
       if (el.targetNote) { el.targetNote.hidden = true; el.targetNote.innerHTML = ''; }
       el.resultSub.textContent = 'Pick a dish from the list to draw your curve.';
+      if (el.chart3d) el.chart3d.hidden = true;
+      if (el.chartModeBtn) el.chartModeBtn.hidden = true;
+      if (el.chart) el.chart.hidden = false;
     } else {
       el.resultSub.textContent = 'Model estimate from the carbs, fibre, protein and fat on your plate — not a measurement. The peak is a range, about +' + lo + ' to +' + hi + ' mg/dL (±30%). It has not been checked against your own meter. Hover the curve to read any minute.';
       el.metrics.innerHTML = `
@@ -567,6 +573,20 @@
       lg += `<span class="lg"><span class="sw band"></span>Green zone below 140 mg/dL</span>`;
       el.chartLegend.innerHTML = lg;
       hideTooltip();
+      if (state.three) {
+        if (el.chartModeBtn) el.chartModeBtn.hidden = false;
+        if (state.view3d) {
+          if (el.chart3d) el.chart3d.hidden = false;
+          if (el.chart) el.chart.hidden = true;
+          if (window.GT3D && window.GT3D.updateChart) window.GT3D.updateChart(cur, base, showBase);
+        } else {
+          if (el.chart3d) el.chart3d.hidden = true;
+          if (el.chart) el.chart.hidden = false;
+        }
+      } else {
+        if (el.chart3d) el.chart3d.hidden = true;
+        if (el.chart) el.chart.hidden = false;
+      }
     }
     renderTargetNote(cur);
     updateThaliBar();
@@ -933,6 +953,7 @@
     state.hoverT = null;
   }
   function onChartMove(e) {
+    if (state.view3d) return;
     const ev = state.ev, g = state.chart, svg = $('#gtChartSvg');
     if (!ev || !g || !svg || ev.current.peakRise < 0.5) return;
     const sr = svg.getBoundingClientRect(), wr = el.chartWrap.getBoundingClientRect();
@@ -1214,6 +1235,14 @@
   el.undoSwaps.addEventListener('click', () => { state.active.clear(); renderAll(); });
   el.chartWrap.addEventListener('pointermove', onChartMove);
   el.chartWrap.addEventListener('pointerleave', hideTooltip);
+  if (el.chartModeBtn) el.chartModeBtn.addEventListener('click', () => {
+    state.view3d = !state.view3d;
+    try { localStorage.setItem('glucothali.view3d.v1', state.view3d ? '1' : '0'); } catch (e) {}
+    el.chartModeBtn.setAttribute('aria-pressed', state.view3d ? 'true' : 'false');
+    el.chartModeBtn.textContent = state.view3d ? '🧊 3D view' : '📊 2D view';
+    toast(state.view3d ? '3D view' : 'Flat view');
+    renderResult();
+  });
 
   $$('.fmt').forEach(btn => btn.addEventListener('click', () => {
     state.cardFormat = btn.dataset.format;
@@ -1360,6 +1389,35 @@
     sec.hidden = !show;
   }
 
+  function enable3d() {
+    state.three = true;
+    document.body.classList.add('has-3d');
+    if (window.GT3D && window.GT3D.hero) document.body.classList.add('has-3d-hero');
+    if (el.chartModeBtn) {
+      el.chartModeBtn.hidden = false;
+      el.chartModeBtn.setAttribute('aria-pressed', state.view3d ? 'true' : 'false');
+      el.chartModeBtn.textContent = state.view3d ? '🧊 3D view' : '📊 2D view';
+    }
+    initTilt();
+    renderResult();
+  }
+  function initTilt() {
+    if (!window.matchMedia || !window.matchMedia('(hover: hover)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cards = document.querySelectorAll('.how-card, .personal-card, .support-card, .share-copy, .panel.result, .panel.tray, .panel.swaps');
+    cards.forEach(card => {
+      card.classList.add('tilt');
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = 'perspective(900px) rotateX(' + (-y * 6).toFixed(2) + 'deg) rotateY(' + (x * 6).toFixed(2) + 'deg)';
+      });
+      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+    });
+  }
+  window.addEventListener('gt3d-ready', enable3d);
+
   function boot() {
     initSupport();
     el.statDishes.textContent = DISHES.length;
@@ -1370,6 +1428,7 @@
     renderLibrary();
     setPreset('idli-sambar');
     fontsReady().then(() => { if (state.ev) drawCardNow(); });
+    if (window.GT3D && window.GT3D.ready) enable3d();
   }
   boot();
 

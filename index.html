@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800;9..144,900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=35">
+  <link rel="stylesheet" href="styles.css?v=36">
 </head>
 <body>
   <div class="bg-decor" aria-hidden="true">
@@ -74,6 +74,8 @@
       <div class="hero-art" aria-hidden="true">
         <div class="orbit orbit-1"></div>
         <div class="orbit orbit-2"></div>
+        <canvas id="hero3d" class="hero3d" aria-hidden="true"></canvas>
+        <div class="hero3d-hint" id="hero3dHint" hidden>🧊 3D · drag to turn</div>
         <div class="hero-card">
           <div class="hc-top"><span class="hc-brand">🍛 GlucoThali</span><span class="hc-tag">SUGAR REPORT</span></div>
           <div class="hc-meal">Idli-Sambar</div>
@@ -227,8 +229,10 @@
           </div>
           <div class="chart-wrap" id="chartWrap">
             <div id="chart"></div>
+            <div id="chart3d" class="chart3d" hidden><canvas id="chart3dCanvas"></canvas><span class="chart3d-hint">Drag to turn · double-click to reset</span></div>
             <div id="tooltip" class="tooltip" hidden></div>
           </div>
+          <button type="button" id="chartModeBtn" class="chart-mode-btn" hidden aria-pressed="false">🧊 3D view</button>
           <div class="chart-legend" id="chartLegend"></div>
           <div id="targetNote" class="target-note" hidden></div>
         </div>
@@ -345,7 +349,7 @@
             <li><b>Pick your food.</b> Search by name (for example “dosa” or “biryani”) or tap a kitchen chip (for example Kerala). Tap <b>+ Add</b> to put a dish on your thali. Tap it again to add one more serving.</li>
             <li><b>Add your own food.</b> Tap <b>＋ Add your own food</b> and type the name and the numbers. Tap <b>Save food</b>. It is saved on your device.</li>
             <li><b>Set the portion.</b> In <b>Your thali</b>, use − and +. One unit is the serving shown.</li>
-            <li><b>Read your curve.</b> <b>Your 2-hour sugar curve</b> shows a Low, Medium or High spike and the peak rise. You also see carbs, calories, protein, fibre and sugar.</li>
+            <li><b>Read your curve.</b> <b>Your 2-hour sugar curve</b> shows a Low, Medium or High spike and the peak rise. You also see carbs, calories, protein, fibre and sugar. (Tap the 🧊 3D view button above the curve to see it in 3D. The numbers do not change.)</li>
             <li><b>Try a swap.</b> Tap <b>Apply</b> on any swap (curd, salad, veg first, half portion, a 15-minute walk). Watch the peak fall. Tap <b>Undo all</b> to go back.</li>
             <li><b>Photo check (optional).</b> Tap <b>Photo your plate</b> and take a photo of one dish. The first photo asks before it downloads the food reader (about 90 MB), then guesses the dish. It knows only 101 world dishes (Food-101) and cannot recognise idli, dosa, sambar, biryani or most Indian dishes. For those, pick the dish from the list.</li>
             <li><b>Share.</b> In <b>Your plate, Wrapped</b>, pick Portrait or Wide, then tap <b>Download card</b> or <b>Share</b>.</li>
@@ -416,6 +420,7 @@
           <li><b>Sugars:</b> estimated total sugars per serving (added sugar plus natural milk, fruit and vegetable sugars), from typical recipes. These are estimates, not lab labels.</li>
           <li><b>Photo check:</b> a food image model (fine-tuned on Food-101, 101 world dish types such as pizza, burger, sushi, salad and cake) runs in your browser and guesses the dish. Your photo is not uploaded. It cannot recognise idli, dosa, sambar, biryani or most Indian dishes — use the dish list for those. Nutrition comes from this site's dish table. The model does not see portion size — set portions in “Your thali”. It is a guess, not a measurement.</li>
           <li><b>Medicine notes:</b> NICE / BNF and NHS guidance on metformin, sulfonylureas and insulin.</li>
+          <li><b>3D view:</b> Three.js (MIT) runs on your device. The numbers do not change — it is only a view.</li>
         </ul>
       </div>
       </details>
@@ -477,10 +482,11 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=35"></script>
-  <script src="engine.js?v=35"></script>
-  <script src="card.js?v=35"></script>
-  <script src="site-config.js?v=35"></script>
-  <script src="app.js?v=35"></script>
+  <script src="data.js?v=36"></script>
+  <script src="engine.js?v=36"></script>
+  <script src="card.js?v=36"></script>
+  <script src="site-config.js?v=36"></script>
+  <script src="app.js?v=36"></script>
+  <script type="module" src="gt3d.js?v=36"></script>
 </body>
 </html>

@@ -789,3 +789,39 @@ img, svg { display: block; }
   *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
   html { scroll-behavior: auto; }
 }
+
+/* ---------- 3D view ---------- */
+.hero3d { display: none; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+body.has-3d-hero .hero3d { display: block; }
+body.has-3d-hero .hero-card, body.has-3d-hero .orbit { opacity: 0.25; }
+.hero3d-hint {
+  position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 4;
+  padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: rgba(255,255,255,.75); border: 1px solid var(--line); color: #4a372f;
+}
+.hero3d-hint[hidden] { display: none; }
+
+.chart3d {
+  display: none; position: relative; width: 100%; height: 340px; border-radius: 16px; overflow: hidden;
+  background: radial-gradient(120% 120% at 50% 0%, #FFF3DC 0%, #FAF2E2 100%);
+}
+.chart3d:not([hidden]) { display: block; }
+.chart3d canvas { width: 100%; height: 100%; display: block; }
+.chart3d-hint {
+  position: absolute; bottom: 8px; right: 10px; font-size: 11.5px; font-weight: 600; color: var(--muted);
+  background: rgba(255,255,255,.7); padding: 4px 9px; border-radius: 999px; pointer-events: none;
+}
+.chart-mode-btn {
+  margin: 10px 0 4px; padding: 8px 16px; border-radius: 999px; border: 1.5px solid rgba(34,19,15,.18);
+  background: #fff; font-size: 13px; font-weight: 700; transition: all .18s ease;
+}
+.chart-mode-btn:hover { background: var(--ink); color: #FFF6E6; border-color: var(--ink); }
+.chart-mode-btn[hidden] { display: none; }
+
+.grabbing { cursor: grabbing; }
+
+.tilt { transition: transform .12s ease; transform-style: preserve-3d; will-change: transform; }
+
+@media (max-width: 760px) {
+  .chart3d { height: 250px; }
+}
