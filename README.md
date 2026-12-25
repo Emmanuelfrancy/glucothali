@@ -2,7 +2,7 @@
 
 GlucoThali is a free food and blood-sugar guide for Kerala and the world.
 
-- Live site: https://glucothali.freebuff.site
+- Live site: https://emmanuelfrancy.github.io/glucothali/
 - GitHub Pages: https://emmanuelfrancy.github.io/glucothali/
 - Features: 1011 dishes in 38 groups (116 Kerala dishes, Kerala Favourites, World Staples, Cakes & Desserts, Biscuits & Bakes, snacks and drinks), photo check on your device, estimated 2-hour sugar curve, swaps, body (man / woman) option, medicine-aware safety notes, add your own food.
 - Works offline after first load (service worker). Free, no ads, no account. Your data stays on your device.
@@ -16,4 +16,4 @@ The code, data, text and design belong to Emmanuel Francis. You may share links 
 
 Want to use the code or data? Ask first: emmanuelfrancis2909@gmail.com
 
-See `LICENSE` and https://glucothali.freebuff.site/terms.html#copyright
+See `LICENSE` and https://emmanuelfrancy.github.io/glucothali//terms.html#copyright
