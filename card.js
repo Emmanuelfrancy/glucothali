@@ -1,3 +1,4 @@
+/* © 2026 Emmanuel Francis — GlucoThali. All rights reserved. Do not copy or reuse without written permission. Contact: emmanuelfrancis2909@gmail.com */
 /* GlucoThali — share card renderer (Canvas 2D) */
 (function () {
   const SERIF = '"Fraunces", Georgia, "Times New Roman", serif';

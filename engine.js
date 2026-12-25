@@ -1,3 +1,4 @@
+/* © 2026 Emmanuel Francis — GlucoThali. All rights reserved. Do not copy or reuse without written permission. Contact: emmanuelfrancis2909@gmail.com */
 /* GlucoThali — glucose estimate engine
  * Estimated total sugars come from dish.sugars (grams per serving).
  * A small, transparent two-compartment model:
@@ -124,7 +125,7 @@
   /* ---- swaps ---------------------------------------------------------- */
 
   /* Regions that use the Indian add-on swaps (curd, kachumber salad). */
-  const INDIAN_REGIONS = ['Tamil Nadu','Kerala','Karnataka','Punjabi','Bengali','Gujarati','Maharashtrian','Pan-India'];
+  const INDIAN_REGIONS = ['Tamil Nadu','Kerala','Karnataka','Punjabi','Bengali','Gujarati','Maharashtrian','Pan-India','Andhra & Telangana','Odia','Assamese & North East','Kashmiri','Goan','Rajasthani'];
 
   /* Build the swap menu for the current tray. Each swap is self-contained so
    * the same function can apply it while previewing or after it is clicked. */

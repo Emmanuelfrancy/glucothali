@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GlucoThali by Emmanuel Francis — See how your meal hits your blood sugar</title>
   <meta name="author" content="Emmanuel Francis">
-  <meta name="description" content="Snap a photo of your plate or pick any meal from 160 dishes across 18 cuisines. See carbs, calories, protein, fibre and sugar, your estimated 2-hour blood sugar curve, and swaps to flatten the spike. Created by Emmanuel Francis.">
+  <meta name="description" content="Snap a photo of your plate or pick any meal from 1011 dishes, drinks and snacks, or add your own food. See carbs, calories, protein, fibre and sugar, your estimated 2-hour blood sugar curve, and swaps to flatten the spike. Created by Emmanuel Francis.">
   <meta name="theme-color" content="#0f766e">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icon-180.png">
@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800;9..144,900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="styles.css?v=34">
 </head>
 <body>
   <div class="bg-decor" aria-hidden="true">
@@ -44,6 +44,7 @@
       <a href="#builder">Build a thali</a>
       <a href="#share">Share card</a>
       <a href="#personalise">Personalise</a>
+      <a href="#guide">How to use</a>
       <a href="#how">How it works</a>
     </nav>
     <a class="btn primary small nav-cta" href="#builder">Check my plate</a>
@@ -55,15 +56,16 @@
       <div class="hero-copy">
         <span class="eyebrow"><span class="dot"></span> Indian, Western &amp; world plates</span>
         <h1>See your <span class="hl">sugar spike</span> before the first bite.</h1>
-        <p class="lede">Snap a photo of your plate. Or pick idli-sambar, a burger, sushi, shawarma or jollof rice from 18 cuisines. See carbs, calories, protein, fibre and sugar, watch your 2-hour curve, then swap it — and watch the spike fall.</p>
+        <p class="lede">Snap a photo of your plate. Or pick idli-sambar, a burger, sushi, shawarma, nasi lemak, adobo or jollof rice from 38 kitchens and 1011 dishes: 116 Kerala dishes, a ⭐ Kerala Favourites chip, a World Staples menu with the most-eaten dish of 55 more countries, and new Cakes &amp; Desserts and Biscuits &amp; Bakes groups, plus over 200 snacks and drinks. See carbs, calories, protein, fibre and sugar, watch your 2-hour curve, then swap it — and watch the spike fall.</p>
         <div class="hero-cta">
           <a class="btn primary" href="#photo">📷 Photo your plate</a>
           <a class="btn ghost" href="#builder">Build your thali <span aria-hidden="true">→</span></a>
           <a class="btn ghost" href="GlucoThali.apk" download="GlucoThali.apk">📱 Get the Android app</a>
+          <button class="btn ghost" type="button" id="btnIphone">🍎 Get the iPhone app</button>
         </div>
         <ul class="hero-stats">
-          <li><b id="statDishes">160+</b><span>dishes from 18 cuisines</span></li>
-          <li><b>18</b><span>regional kitchens</span></li>
+          <li><b id="statDishes">1011</b><span>dishes, drinks &amp; snacks</span></li>
+          <li><b>38</b><span>kitchens &amp; groups</span></li>
           <li><b>2 hrs</b><span>sugar forecast</span></li>
           <li><b>10 sec</b><span>share card</span></li>
         </ul>
@@ -117,12 +119,12 @@
         <div class="photo-copy">
           <span class="eyebrow"><span class="dot"></span> New · Photo check</span>
           <h2 class="section-title" id="photoTitle">Snap your plate. <span class="hl">See the numbers.</span></h2>
-          <p class="section-lede">Take a photo of one dish. The photo reader runs on your device, so your photo is not uploaded. It guesses the dish and shows <b>carbs, calories, protein, fibre and sugar</b> — then draws the 2-hour curve and swaps for that dish.</p>
+          <p class="section-lede">Take a photo of one dish. The photo reader runs on your device, so your photo is not uploaded. It reads the dish, shows how sure it is and lists other likely dishes to pick from. Then you see <b>carbs, calories, protein, fibre and sugar</b>, the 2-hour curve and swaps for that dish.</p>
           <div class="photo-actions">
             <label class="btn primary photo-btn">📷 Take photo<input id="photoCamera" type="file" accept="image/*" capture="environment" hidden></label>
             <label class="btn ghost photo-btn">🖼 Choose photo<input id="photoFile" type="file" accept="image/*" hidden></label>
           </div>
-          <p class="photo-fine">One dish per photo works best. The first photo downloads the food reader (about 35 MB) and needs internet. The guess is not always right — change the dish or portion if needed.</p>
+          <p class="photo-fine">One dish per photo works best. Fill the frame with the plate. The first photo downloads the food reader (about 90 MB) and needs internet. The guess is not always right — if it is wrong, tap another dish in the list under the photo or search all dishes.</p>
         </div>
         <div class="photo-stage" id="photoStage">
           <div class="photo-placeholder" id="photoPlaceholder"><span aria-hidden="true">📸</span><b>Your photo appears here</b><small>Then you get 5 numbers: carbs, calories, protein, fibre and sugar.</small></div>
@@ -135,6 +137,15 @@
 
     <!-- ============ BUILDER ============ -->
     <section id="builder" class="builder">
+      <div class="tour" id="tour" hidden>
+        <div class="tour-steps">
+          <b>New here? It takes 10 seconds:</b>
+          <span><i>1</i> Pick a dish or a preset.</span>
+          <span><i>2</i> See your 2-hour sugar curve.</span>
+          <span><i>3</i> Tap a swap and watch the spike fall.</span>
+        </div>
+        <button type="button" class="btn ghost small" id="tourClose">Got it ✓</button>
+      </div>
       <div class="panel library">
         <div class="panel-head">
           <span class="step">1</span>
@@ -148,8 +159,42 @@
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             <input id="search" type="search" placeholder="Search idli, burger, sushi, shawarma…" autocomplete="off" aria-label="Search dishes">
           </label>
+          <div class="quick-row" id="quickRow" aria-label="Quick search">
+            <span>Try:</span>
+            <button type="button" class="quick-chip" data-quick="dosa">Dosa</button>
+            <button type="button" class="quick-chip" data-quick="rice">Rice</button>
+            <button type="button" class="quick-chip" data-quick="chicken">Chicken</button>
+            <button type="button" class="quick-chip" data-quick="egg">Egg</button>
+            <button type="button" class="quick-chip" data-quick="banana">Banana</button>
+            <button type="button" class="quick-chip" data-quick="tea">Tea</button>
+          </div>
           <div class="chips" id="regionChips" role="tablist" aria-label="Region filter"></div>
+          <p class="lib-hint">g = grams · GI = glycemic index, how fast a food raises sugar (low = slower) · Tap <b>+ Add</b> to put a dish on your plate. Tap it again for one more serving.</p>
         </div>
+        <div class="myfood-bar">
+          <button type="button" class="btn ghost small" id="btnCustomFood">＋ Add your own food</button>
+          <span class="myfood-hint">Gym shake, protein scoop or home dish? Add it with your own numbers. It stays on your device. Use the <b>⭐ Kerala Favourites</b> chip to see the most-loved Kerala dishes, or the <b>High protein</b> chip to see foods with 20 g protein or more.</span>
+        </div>
+        <form id="customForm" class="custom-form" hidden>
+          <div class="cf-head"><b id="customFormTitle">Add your own food</b><button type="button" class="cf-close" id="customCancel" aria-label="Close">✕</button></div>
+          <div class="cf-row">
+            <label>Food name<input id="cfName" type="text" maxlength="60" placeholder="e.g. Whey protein shake" required></label>
+            <label>Serving<input id="cfServing" type="text" maxlength="40" placeholder="1 scoop (30 g)"></label>
+          </div>
+          <div class="cf-grid">
+            <label>Carbs (g)<input id="cfCarbs" type="number" min="0" max="500" step="0.1" value="0" inputmode="decimal"></label>
+            <label>Protein (g)<input id="cfProtein" type="number" min="0" max="500" step="0.1" value="0" inputmode="decimal"></label>
+            <label>Fat (g)<input id="cfFat" type="number" min="0" max="500" step="0.1" value="0" inputmode="decimal"></label>
+            <label>Fibre (g)<input id="cfFibre" type="number" min="0" max="200" step="0.1" value="0" inputmode="decimal"></label>
+            <label>Sugar (g)<input id="cfSugar" type="number" min="0" max="500" step="0.1" value="0" inputmode="decimal"></label>
+            <label>GI (0–100)<input id="cfGi" type="number" min="0" max="100" step="1" value="50" inputmode="numeric"></label>
+          </div>
+          <div class="cf-actions">
+            <button type="submit" class="btn primary small" id="cfSave">Save food</button>
+            <button type="button" class="btn ghost small" id="customCancel2">Cancel</button>
+            <span class="cf-err" id="cfErr" role="alert"></span>
+          </div>
+        </form>
         <div id="dishList" class="dish-list"></div>
       </div>
 
@@ -236,6 +281,12 @@
         <p class="section-lede">Everyone's sugar responds a little differently. Set your fasting level and response, upload readings from a CGM or glucometer, and tell us about your medicine. The curves, swaps, guidance and share card then fit you.</p>
       </div>
       <div class="personal-grid">
+        <div class="panel personal-card body-card">
+          <h3>Your body (man / woman)</h3>
+          <p class="personal-text">Men and women handle sugar in different ways. Before menopause, women are often a little more insulin sensitive than men of the same age and fitness. But after a meal, women more often show a higher sugar rise. Men usually have more muscle, which takes sugar out of the blood, but men also more often store fat around the organs, which raises insulin resistance. Men more often have high fasting sugar. Women more often have high sugar after a meal or a glucose drink. Women's sugar can also shift with the monthly cycle, pregnancy and menopause. PCOS raises diabetes risk. Pick one. The app sets a safe starting point and shows what helps. Your own readings always win.</p>
+          <div class="med-chips" id="bodyChips" role="radiogroup" aria-label="Body type"></div>
+          <div class="body-note med-note" id="bodyNote" aria-live="polite"></div>
+        </div>
         <div class="panel personal-card med-card">
           <h3>Your diabetes medicine</h3>
           <p class="personal-text">Pick what you take. It does not change the sugar estimate — medicine works differently in every body and timing matters. It changes the target and the safety advice you see.</p>
@@ -273,6 +324,52 @@
         </div>
       </div>
       <div class="personal-banner" id="personalBanner"></div>
+    </section>
+
+    <!-- ============ HOW TO USE ============ -->
+    <section id="guide" class="guide" aria-labelledby="guideTitle">
+      <div class="section-head">
+        <span class="eyebrow"><span class="dot"></span> User guide</span>
+        <h2 class="section-title" id="guideTitle">How to use <span class="hl">GlucoThali.</span></h2>
+        <p class="section-lede">It takes about 30 seconds. Use it the same way on the website, the Android app and the iPhone home screen app. No sign-up. No ads.</p>
+      </div>
+      <div class="guide-grid">
+        <div class="how-card guide-card">
+          <h3>1 · Check a meal</h3>
+          <ol class="guide-list">
+            <li><b>Pick your food.</b> Search by name (for example “dosa” or “biryani”) or tap a kitchen chip (for example Kerala). Tap <b>+ Add</b> to put a dish on your thali. Tap it again to add one more serving.</li>
+            <li><b>Add your own food.</b> Tap <b>＋ Add your own food</b> and type the name and the numbers. Tap <b>Save food</b>. It is saved on your device.</li>
+            <li><b>Set the portion.</b> In <b>Your thali</b>, use − and +. One unit is the serving shown.</li>
+            <li><b>Read your curve.</b> <b>Your 2-hour sugar curve</b> shows a Low, Medium or High spike and the peak rise. You also see carbs, calories, protein, fibre and sugar.</li>
+            <li><b>Try a swap.</b> Tap <b>Apply</b> on any swap (curd, salad, veg first, half portion, a 15-minute walk). Watch the peak fall. Tap <b>Undo all</b> to go back.</li>
+            <li><b>Photo check (optional).</b> Tap <b>Photo your plate</b> and take a photo of one dish. The first photo downloads the food reader (about 90 MB). The reader guesses the dish. If the guess is wrong, tap the right dish in the list under the photo.</li>
+            <li><b>Share.</b> In <b>Your plate, Wrapped</b>, pick Portrait or Wide, then tap <b>Download card</b> or <b>Share</b>.</li>
+          </ol>
+        </div>
+        <div class="how-card guide-card">
+          <h3>2 · Set your numbers (Personalise)</h3>
+          <p class="guide-p">These settings are in the <b>Personalise</b> area at the bottom of the page. Tap <b>Personalise</b> in the top menu to go there.</p>
+          <ol class="guide-list">
+            <li><b>Fasting / before-meal glucose.</b> Drag the slider. Put your usual morning reading before food. Normal is about 70–99 mg/dL. The slider goes from 70 to 140.</li>
+            <li><b>Your sugar response.</b> Drag the slider. <b>Gentle ×0.6</b> means your sugar rises less. <b>Typical ×1.00</b> means an average adult. <b>Strong ×1.6</b> means your sugar rises more. If you do not know, keep Typical.</li>
+            <li><b>Your body (man / woman).</b> Pick one chip in <b>Your body</b>. <b>Woman</b> sets a starting response of ×1.05 (meal rises can be a little higher in women, and they shift with the cycle, pregnancy and menopause). <b>Man</b> keeps ×1.00 (more muscle, but belly fat raises insulin resistance, and men more often have high fasting sugar). The card then lists what helps: protein or salad first, a 10-minute walk after the meal, a smaller carb portion, weights, and a check with your doctor for PCOS, thyroid, pregnancy or menopause. Uploaded CGM readings override this starting point.</li>
+            <li><b>Tap “Use these numbers”.</b> Your curves, swaps and share card now use your numbers. The app keeps them on your device.</li>
+            <li><b>Check the green banner.</b> It shows the numbers in use. Tap <b>Reset</b> or <b>Reset to typical adult</b> to go back to fasting 95 and response ×1.00.</li>
+            <li><b>Upload CGM or glucometer readings (optional).</b> Choose a CSV or text file with one reading per row: <code>2026-12-17 08:30,118</code>. mg/dL and mmol/L both work. The app reads your fasting level and your response from the file. Tap <b>Try sample CGM data</b> to see an example.</li>
+          </ol>
+        </div>
+        <div class="how-card guide-card">
+          <h3>3 · Your medicine area</h3>
+          <ol class="guide-list">
+            <li><b>Pick one chip</b> that matches what you take: <b>No diabetes medicine</b>, <b>Metformin / other tablets</b>, <b>Sulfonylurea tablets</b>, <b>Insulin</b>, or <b>Not sure</b>.</li>
+            <li><b>Read the note.</b> Medicine does not change the sugar estimate. It changes your target line and the safety advice you see.</li>
+            <li><b>Sulfonylurea or insulin?</b> The app then shows a low blood sugar (hypo) warning. It explains the 15-15 rule: take 15 g of fast sugar, wait 15 minutes, then check again.</li>
+            <li><b>Not sure which medicine you take?</b> Ask your doctor or pharmacist. Do not guess.</li>
+            <li><b>Change it any time.</b> Tap another chip. The choice stays on your device. <b>Reset to typical adult</b> clears your personal numbers and medicine choice.</li>
+          </ol>
+          <div class="guide-warn"><b>Important:</b> GlucoThali gives estimates for learning. It is not a medical device and it does not give medical advice. Never change your medicine or dose based on this app. Talk to your doctor first.</div>
+        </div>
+      </div>
     </section>
 
     <!-- ============ HOW ============ -->
@@ -325,8 +422,18 @@
       <div class="support-grid">
         <div class="support-card" id="supportTip" hidden>
           <h3>💛 Send a tip</h3>
-          <p>A small gift keeps the site free and pays for the servers and data checks. It is a gift, not a payment for medical advice.</p>
-          <a class="btn primary" id="supportTipLink" href="#" target="_blank" rel="noopener">Support GlucoThali</a>
+          <p>A small gift keeps the site free and pays for the servers and data checks. It is a gift, not a payment for medical advice. A tip is optional. Every feature stays free.</p>
+          <div class="upi-box" id="upiBox" hidden>
+            <span class="upi-label">UPI ID (India)</span>
+            <div class="upi-row">
+              <code id="upiIdText">emmanuelfrancis2909@okhdfcbank</code>
+              <button type="button" class="btn ghost small" id="btnCopyUpi">Copy</button>
+            </div>
+            <p class="upi-name" id="upiNameText"></p>
+            <a class="btn primary" id="supportTipLink" href="#">Pay with any UPI app</a>
+            <p class="upi-hint">On a phone, the button opens GPay, PhonePe, Paytm or your bank app. On a computer, copy the UPI ID and paste it in your UPI app.</p>
+          </div>
+          <a class="btn primary" id="supportLinkUrl" href="#" target="_blank" rel="noopener" hidden>Support GlucoThali</a>
         </div>
         <div class="support-card" id="supportContact" hidden>
           <h3>🤝 Work with us</h3>
@@ -343,15 +450,24 @@
       <p>See your thali before you eat it.</p>
       <p class="footer-credit">Created by <b>Emmanuel Francis</b></p>
     </div>
-    <p class="footer-note">Educational estimates only · Not medical advice · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="GlucoThali.apk" download="GlucoThali.apk">Android app</a> · Made with 🧡 for kitchens everywhere</p>
+    <p class="footer-note">Educational estimates only · Not medical advice · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="GlucoThali.apk" download="GlucoThali.apk">Android app</a> · <a href="#" id="footerIphone">iPhone app</a> · Made with 🧡 for kitchens everywhere</p>
+    <p class="footer-copy">© 2026 Emmanuel Francis. All rights reserved. <a href="terms.html#copyright">Copyright &amp; use</a> — want to use the code or data? Ask first: <a href="mailto:emmanuelfrancis2909@gmail.com?subject=GlucoThali%20code%20permission">emmanuelfrancis2909@gmail.com</a></p>
   </footer>
+
+  <div class="thali-bar" id="thaliBar" hidden>
+    <div class="tb-info">
+      <span class="tb-count" id="tbCount">Your plate</span>
+      <span class="tb-rate" id="tbRate"></span>
+    </div>
+    <button type="button" class="btn primary small" id="tbGo">See my curve ↓</button>
+  </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=13"></script>
-  <script src="engine.js?v=13"></script>
-  <script src="card.js?v=13"></script>
-  <script src="site-config.js?v=13"></script>
-  <script src="app.js?v=13"></script>
+  <script src="data.js?v=34"></script>
+  <script src="engine.js?v=34"></script>
+  <script src="card.js?v=34"></script>
+  <script src="site-config.js?v=34"></script>
+  <script src="app.js?v=34"></script>
 </body>
 </html>

@@ -1,0 +1,32 @@
+Upload ALL files in this folder (except UPLOAD-STEPS.txt) to the top level of your GitHub repository (emmanuelfrancy/glucothali):
+
+  index.html
+  styles.css
+  data.js
+  engine.js
+  card.js
+  app.js
+  site-config.js
+  privacy.html
+  terms.html
+  manifest.webmanifest
+  sw.js
+  icon-180.png
+  icon-192.png
+  icon-512.png
+  GlucoThali.apk
+
+Do not upload the UPLOAD-STEPS.txt file, regulatory, deploy or preview folders.
+
+Then GitHub Pages (Settings -> Pages) -> Source: Deploy from a branch -> main -> / (root) -> Save.
+Your site: https://emmanuelfrancy.github.io/glucothali/
+
+The site is now an installable app (PWA). On Android Chrome, open the site, tap menu (3 dots), then "Install app" or "Add to Home screen". It opens full screen like an app.
+
+To install the Android APK:
+  Open the site on the phone and tap "Get the Android app" (or open /GlucoThali.apk on the site).
+  Allow "Install unknown apps" if Android asks, then tap Install.
+  The APK opens the live site in a full-screen app.
+
+To turn on the tip button: edit site-config.js, set supportUrl to your UPI or Ko-fi link (and supportLabel), upload that one file again.
+To turn on "Work with us": it is already on. It emails emmanuelfrancis2909@gmail.com.

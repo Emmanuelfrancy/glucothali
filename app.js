@@ -1,3 +1,4 @@
+/* © 2026 Emmanuel Francis — GlucoThali. All rights reserved. Do not copy or reuse without written permission. Contact: emmanuelfrancis2909@gmail.com */
 /* GlucoThali — app logic */
 (function () {
   const GT = window.GT;
@@ -6,6 +7,10 @@
   const REGIONS = window.GT_REGIONS;
   const SAMPLE_CGM = window.GT_SAMPLE_CGM;
   const dishMap = GT.makeDishMap(DISHES);
+  /* Custom foods made by the visitor. They stay in this browser only. */
+  const CUSTOM_KEY = 'glucothali.custom.v1';
+  const customFoods = loadCustomFoods();
+  customFoods.forEach(f => addCustomToLibrary(f));
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const STORAGE_KEY = 'glucothali.personal.v1';
@@ -23,7 +28,10 @@
     btnApplyManual: $('#btnApplyManual'), btnResetPersonal: $('#btnResetPersonal'),
     cgmFile: $('#cgmFile'), btnSampleCgm: $('#btnSampleCgm'), cgmStatus: $('#cgmStatus'), personalBanner: $('#personalBanner'),
     medChips: $('#medChips'), medNote: $('#medNote'), targetNote: $('#targetNote'),
+    bodyChips: $('#bodyChips'), bodyNote: $('#bodyNote'),
     toast: $('#toast'), shareNote: $('#shareNote'), statDishes: $('#statDishes'),
+    tour: $('#tour'), tourClose: $('#tourClose'), quickRow: $('#quickRow'),
+    thaliBar: $('#thaliBar'), tbCount: $('#tbCount'), tbRate: $('#tbRate'), tbGo: $('#tbGo'),
     photoCamera: $('#photoCamera'), photoFile: $('#photoFile'), photoPlaceholder: $('#photoPlaceholder'),
     photoPreview: $('#photoPreview'), photoImg: $('#photoImg'), photoStatus: $('#photoStatus'), photoResult: $('#photoResult')
   };
@@ -43,13 +51,41 @@
       note:'If you take diabetes medicine and are not sure which type, ask your doctor or pharmacist. Some tablets (sulfonylureas) and insulin can cause low blood sugar.' }
   ];
   const MED_BY_KEY = {}; MEDS.forEach(m => { MED_BY_KEY[m.key] = m; });
+
+  /* Body (man / woman). The response factor is only a small starting point for
+   * the sugar response. Own readings and CGM uploads always win. */
+  const BODIES = [
+    { key:'none', chip:'Prefer not to say', resp:null,
+      note:'No body setting is used. Your curve uses the typical adult: fasting 95 mg/dL and response ×1.00. If you know your own readings, add them below or upload a CGM file — they beat any average.' },
+    { key:'female', chip:'Woman', resp:1.05,
+      note:'Two things are true at the same time. Before menopause, oestrogen helps insulin work well, so women are often a little more insulin sensitive than men of the same age and fitness. But after a meal or a sugary drink, women more often show a higher sugar rise. The rise can also shift with the monthly cycle, pregnancy and menopause. PCOS raises the risk of type 2 diabetes. The app sets a starting response of ×1.05 for meal rise (a small nudge, not a rule).',
+      tips:[
+        'Eat protein, curd or salad first. Then eat the rice or roti. This slows the sugar rise.',
+        'Take a 10-minute walk after the meal. Your muscles use sugar without extra insulin.',
+        'On the days around your period, make the carb portion a little smaller and add a walk.',
+        'After menopause the rise can grow. Keep protein at each meal and lift light weights twice a week.',
+        'PCOS, thyroid trouble or planning a pregnancy? Ask your doctor about a sugar test and your targets.',
+        'Upload CGM or glucometer readings from a few days. Your own numbers replace this starting point.'
+      ] },
+    { key:'male', chip:'Man', resp:1.0,
+      note:'Men usually carry more muscle than women. Muscle takes sugar out of the blood, which helps. But men more often store fat around the organs (belly fat). That fat raises insulin resistance. Men also more often have high fasting sugar, while women more often have high sugar after a meal or a glucose drink. The app keeps the typical adult response at ×1.00. The tips below are the solution.',
+      tips:[
+        'Eat protein, curd or salad first. Then eat the rice or roti.',
+        'Take a 10-minute walk after the meal.',
+        'Measure your rice and roti portion once. Then repeat the same portion.',
+        'Lift weights 2–3 times a week. More muscle gives sugar more room to go.',
+        'Belly fat raises insulin resistance. If your waist is growing, ask your doctor for a fasting sugar check.'
+      ] }
+  ];
   const HYPO_HTML = '<div class="med-hypo"><b>⚠️ Low blood sugar (hypo) — what to know.</b> A smaller meal, a missed meal, alcohol or extra activity can make your sugar go too low. Signs: shaky, sweaty, dizzy, confused, hungry, fast heartbeat. If your glucose is below <b>70 mg/dL (3.9 mmol/L)</b>: take <b>15 g of fast sugar</b> (3–4 glucose tablets, or 150 ml fruit juice or regular cola), wait 15 minutes, then check again. Repeat if it is still low. If someone is unconscious, cannot swallow or has a seizure: do not give food or drink. Use prescribed glucagon if there is one, and call an ambulance. Never change your medicine dose based on this site.';
 
   /* Photo check — an on-device food classifier (Food-101) guesses the dish.
    * Nutrition comes from this site's dish table. Photo-only dishes below cover
-   * common foods that are not in the 160-dish library. */
+   * common foods that are not in the 1011-dish library. */
   const PHOTO_LIB = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.6';
-  const PHOTO_MODEL = 'juan1211/pratos-convnext-tiny-food101';
+  /* Stronger Swin-Base Food-101 model (about 92% top-1). The old tiny model is the fallback. */
+  const PHOTO_MODEL = 'onnx-community/swin-finetuned-food101-ONNX';
+  const PHOTO_MODEL_FALLBACK = 'juan1211/pratos-convnext-tiny-food101';
   const PHOTO_EXTRA = {
     'ph-apple-pie': { name:'Apple Pie', emoji:'🥧', serving:'1 slice (125 g)', carbs:43, protein:4, fat:18, fibre:2, gi:65, sugars:24 },
     'ph-ribs': { name:'Barbecue Ribs', emoji:'🍖', serving:'1 rack portion (250 g)', carbs:12, protein:30, fat:26, fibre:1, gi:30, sugars:10 },
@@ -110,25 +146,27 @@
   };
 
   const state = {
-    items: [], active: new Set(), search: '', region: 'All',
+    items: [], active: new Set(), search: '', region: 'All', limit: 40,
     personal: loadPersonal(), cardFormat: 'portrait', ev: null, chart: null, hoverT: null, photo: null
   };
 
   /* ---------------- personalisation storage ---------------- */
-  function defaultPersonal() { return { baseline: 95, sensitivity: 1.0, source: 'default', points: 0, med: 'none' }; }
+  function defaultPersonal() { return { baseline: 95, sensitivity: 1.0, source: 'default', points: 0, med: 'none', body: 'none' }; }
   function loadPersonal() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return defaultPersonal();
       const p = JSON.parse(raw);
       const med = MED_BY_KEY[p.med] ? p.med : 'none';
-      if (typeof p.baseline !== 'number' || typeof p.sensitivity !== 'number') return Object.assign(defaultPersonal(), { med });
+      const body = (p.body === 'female' || p.body === 'male') ? p.body : 'none';
+      if (typeof p.baseline !== 'number' || typeof p.sensitivity !== 'number') return Object.assign(defaultPersonal(), { med, body });
       return {
         baseline: GT.clamp(Math.round(p.baseline), 70, 140),
         sensitivity: GT.clamp(Math.round(p.sensitivity * 100) / 100, 0.6, 1.6),
         source: p.source === 'cgm' ? 'cgm' : (p.source === 'manual' ? 'manual' : 'default'),
         points: Number(p.points) || 0,
-        med
+        med,
+        body
       };
     } catch (e) { return defaultPersonal(); }
   }
@@ -165,10 +203,12 @@
     const p = state.personal;
     const med = MED_BY_KEY[p.med] || MED_BY_KEY.none;
     const medTxt = p.med !== 'none' ? ' Medicine: <b>' + esc(med.label) + '</b>.' : '';
+    const bodyTxt = p.body === 'female' ? ' Body: <b>Woman</b>.' : (p.body === 'male' ? ' Body: <b>Man</b>.' : '');
     const hasMeds = p.med !== 'none';
-    if (p.source === 'cgm') return { text: 'Using <b>' + p.points + ' uploaded readings</b>: fasting ≈ <b>' + p.baseline + ' mg/dL</b>, response <b>×' + p.sensitivity.toFixed(2) + '</b>.' + medTxt + ' Every curve, swap and card below uses your numbers.', cls: 'cgm' };
-    if (p.source === 'manual') return { text: 'Using <b>your numbers</b>: fasting <b>' + p.baseline + ' mg/dL</b>, response <b>×' + p.sensitivity.toFixed(2) + '</b>.' + medTxt + ' Every curve, swap and card below uses your numbers.', cls: 'manual' };
-    if (hasMeds) return { text: 'Profile set to <b>' + esc(med.label) + '</b>. Targets and safety notes below fit you. Add your numbers or CGM readings for a personal curve.', cls: 'med' };
+    if (p.source === 'cgm') return { text: 'Using <b>' + p.points + ' uploaded readings</b>: fasting ≈ <b>' + p.baseline + ' mg/dL</b>, response <b>×' + p.sensitivity.toFixed(2) + '</b>.' + medTxt + bodyTxt + ' Every curve, swap and card below uses your numbers.', cls: 'cgm' };
+    if (p.source === 'manual') return { text: 'Using <b>your numbers</b>: fasting <b>' + p.baseline + ' mg/dL</b>, response <b>×' + p.sensitivity.toFixed(2) + '</b>.' + medTxt + bodyTxt + ' Every curve, swap and card below uses your numbers.', cls: 'manual' };
+    if (hasMeds) return { text: 'Profile set to <b>' + esc(med.label) + '</b>.' + bodyTxt + ' Targets and safety notes below fit you. Add your numbers or CGM readings for a personal curve.', cls: 'med' };
+    if (p.body === 'female' || p.body === 'male') return { text: 'Body set to <b>' + (p.body === 'female' ? 'Woman' : 'Man') + '</b> (response <b>×' + p.sensitivity.toFixed(2) + '</b>). Add your numbers or CGM readings to make the curve personal.', cls: 'manual' };
     return null;
   }
 
@@ -188,7 +228,7 @@
     compute();
     renderPresets();
     renderRegionChips();
-    renderLibrary();
+    renderListButtons();
     renderTray();
     renderResult();
     renderSwaps();
@@ -210,44 +250,165 @@
     }).join('');
   }
 
+  const HIGH_PROTEIN = 'High protein';
+  const KERALA_FAV = 'Kerala Favourites';
+
+  /* Update only the Add buttons in the dish list. The list itself is not rebuilt,
+   * so scroll position and focus stay steady (no jump or freeze). */
+  function renderListButtons() {
+    const btns = el.dishList.querySelectorAll('[data-add]');
+    for (let i = 0; i < btns.length; i++) {
+      const b = btns[i], id = b.dataset.add, d = dishMap[id];
+      if (!d) continue;
+      const inTray = state.items.find(it => it.id === id);
+      const cls = inTray ? 'add-btn added' : 'add-btn';
+      const label = inTray ? `✓ ${fmtUnits(inTray.units)}× &nbsp;+` : '+ Add';
+      const aria = inTray ? `Add another serving of ${d.name}` : `Add ${d.name} to your thali`;
+      if (b.className !== cls) b.className = cls;
+      if (b.getAttribute('aria-label') !== aria) b.setAttribute('aria-label', aria);
+      if (b.innerHTML !== label) b.innerHTML = label;
+    }
+  }
+
   function renderRegionChips() {
-    el.regionChips.innerHTML = ['All'].concat(REGIONS).map(r =>
-      `<button type="button" class="chip${state.region === r ? ' active' : ''}" role="tab" aria-selected="${state.region === r}" data-region="${esc(r)}">${esc(r)}</button>`
+    const regs = ['All', KERALA_FAV, HIGH_PROTEIN].concat(REGIONS, customFoods.length ? ['My Foods'] : []);
+    el.regionChips.innerHTML = regs.map(r =>
+      `<button type="button" class="chip${state.region === r ? ' active' : ''}" role="tab" aria-selected="${state.region === r}" data-region="${esc(r)}">${r === HIGH_PROTEIN ? '💪 ' + r : (r === KERALA_FAV ? '⭐ ' + r : esc(r))}</button>`
     ).join('');
   }
 
   function renderLibrary() {
-    const q = state.search.trim().toLowerCase();
+    const norm = s => s.toLowerCase().replace(/briyani/g, 'biryani');
+    const q = norm(state.search.trim());
     const list = DISHES.filter(d => {
-      if (state.region !== 'All' && d.region !== state.region) return false;
+      if (state.region === KERALA_FAV) { if (!d.fav) return false; }
+      else if (state.region === HIGH_PROTEIN) { if (d.protein < 20) return false; }
+      else if (state.region !== 'All' && d.region !== state.region) return false;
       if (!q) return true;
-      return (d.name + ' ' + d.region + ' ' + d.id.replace(/-/g, ' ') + ' ' + d.serving).toLowerCase().includes(q);
+      return norm(d.name + ' ' + d.region + ' ' + d.id.replace(/-/g, ' ') + ' ' + d.serving).includes(q);
     });
     const keepScroll = el.dishList.scrollTop;
     if (!list.length) {
       el.dishList.innerHTML = `<div class="empty-list">No dish matches “${esc(state.search)}”. Try “rice”, “dal”, “dosa” or clear the search.</div>`;
       return;
     }
-    el.dishList.innerHTML = list.map(d => {
+    const shown = Math.min(list.length, state.limit);
+    const footer = list.length > shown
+      ? `<div class="lib-foot"><span>Showing ${shown} of ${list.length} dishes</span><button type="button" class="btn ghost small" data-more>Show ${Math.min(80, list.length - shown)} more</button></div>`
+      : `<div class="lib-foot"><span>All ${list.length} dishes shown</span></div>`;
+    el.dishList.innerHTML = list.slice(0, shown).map(d => {
       const inTray = state.items.find(it => it.id === d.id);
       const btn = inTray
         ? `<button type="button" class="add-btn added" data-add="${d.id}" aria-label="Add another serving of ${esc(d.name)}">✓ ${fmtUnits(inTray.units)}× &nbsp;+</button>`
         : `<button type="button" class="add-btn" data-add="${d.id}" aria-label="Add ${esc(d.name)} to your thali">+ Add</button>`;
+      const side = d.custom
+        ? `<span class="dish-actions"><button type="button" class="mini-btn" data-edit-custom="${d.id}" aria-label="Edit ${esc(d.name)}">✎</button><button type="button" class="mini-btn" data-del-custom="${d.id}" aria-label="Delete ${esc(d.name)}">🗑</button>${btn}</span>`
+        : btn;
       return `<div class="dish-row">
         <span class="dish-emoji" aria-hidden="true">${d.emoji}</span>
         <div class="dish-info">
           <div class="dish-name">${esc(d.name)}<span class="dish-region">${esc(d.region)}</span></div>
-          <div class="dish-meta">${esc(d.serving)} · <b>${d.carbs} g</b> carbs · ${d.fibre} g fibre · ${fmtG(sugarsOf(d))} g sugar · GI ${d.gi} · ≈${kcalOf(d)} kcal</div>
+          <div class="dish-meta">${esc(d.serving)} · <b>${d.carbs} g</b> carbs · <b>${d.protein} g</b> protein · ${d.fibre} g fibre · ${fmtG(sugarsOf(d))} g sugar · <span title="GI = glycemic index: how fast this food raises blood sugar. Lower is slower." style="border-bottom:1px dotted currentColor;cursor:help">GI ${d.gi}</span> · ≈${kcalOf(d)} kcal</div>
         </div>
-        ${btn}
+        ${side}
       </div>`;
-    }).join('');
+    }).join('') + footer;
     el.dishList.scrollTop = keepScroll;
+  }
+
+  /* ---------------- my own food ---------------- */
+  function loadCustomFoods() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(CUSTOM_KEY) || '[]');
+      return Array.isArray(arr) ? arr.filter(f => f && f.id && f.name) : [];
+    } catch (e) { return []; }
+  }
+  function saveCustomFoods() {
+    try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(customFoods)); } catch (e) {}
+  }
+  function sanitizeCustom(f) {
+    const num = (v, max) => { const n = Number(v); return isFinite(n) && n > 0 ? Math.min(Math.round(n * 10) / 10, max) : 0; };
+    return {
+      id: String(f.id), name: String(f.name || '').trim().slice(0, 60) || 'My food',
+      serving: String(f.serving || '').trim().slice(0, 40) || '1 serving',
+      carbs: num(f.carbs, 500), protein: num(f.protein, 500), fat: num(f.fat, 500),
+      fibre: num(f.fibre, 200), sugars: num(f.sugars, 500), gi: Math.round(num(f.gi, 100))
+    };
+  }
+  function addCustomToLibrary(f) {
+    const c = Object.assign(sanitizeCustom(f), { region: 'My Foods', emoji: '🍽️', custom: true });
+    const i = DISHES.findIndex(x => x.id === c.id);
+    if (i >= 0) DISHES[i] = c; else DISHES.push(c);
+    dishMap[c.id] = c;
+    return c;
+  }
+  let editingCustomId = null;
+  function openCustomForm(id) {
+    const form = $('#customForm'); if (!form) return;
+    editingCustomId = id || null;
+    const d = id ? dishMap[id] : null;
+    $('#customFormTitle').textContent = d ? 'Edit your food' : 'Add your own food';
+    $('#cfName').value = d ? d.name : '';
+    $('#cfServing').value = d ? d.serving : '';
+    $('#cfCarbs').value = d ? d.carbs : 0;
+    $('#cfProtein').value = d ? d.protein : 0;
+    $('#cfFat').value = d ? d.fat : 0;
+    $('#cfFibre').value = d ? d.fibre : 0;
+    $('#cfSugar').value = d ? (d.sugars || 0) : 0;
+    $('#cfGi').value = d ? d.gi : 50;
+    $('#cfErr').textContent = '';
+    form.hidden = false;
+    const lib = form.closest('.library');
+    if (lib && getComputedStyle(lib).overflowY === 'auto' && lib.scrollHeight > lib.clientHeight + 4) {
+      /* Desktop: the dish panel scrolls on its own. Bring the form to the top of the panel. */
+      const lr = lib.getBoundingClientRect(), fr = form.getBoundingClientRect();
+      lib.scrollTo({ top: Math.max(0, lib.scrollTop + (fr.top - lr.top) - 12), behavior: 'smooth' });
+    } else {
+      form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    $('#cfName').focus({ preventScroll: true });
+  }
+  function closeCustomForm() {
+    const form = $('#customForm'); if (form) form.hidden = true;
+    editingCustomId = null;
+  }
+  function submitCustomForm(e) {
+    e.preventDefault();
+    const err = $('#cfErr');
+    const name = $('#cfName').value.trim();
+    if (!name) { err.textContent = 'Please write the food name.'; return; }
+    const raw = {
+      id: editingCustomId || ('custom-' + Date.now()), name, serving: $('#cfServing').value,
+      carbs: $('#cfCarbs').value, protein: $('#cfProtein').value, fat: $('#cfFat').value,
+      fibre: $('#cfFibre').value, sugars: $('#cfSugar').value, gi: $('#cfGi').value
+    };
+    if (!(Number(raw.carbs) > 0 || Number(raw.protein) > 0 || Number(raw.fat) > 0)) {
+      err.textContent = 'Add carbs, protein or fat (at least one above 0).'; return;
+    }
+    const saved = addCustomToLibrary(raw);
+    const i = customFoods.findIndex(x => x.id === saved.id);
+    if (i >= 0) customFoods[i] = saved; else customFoods.push(saved);
+    saveCustomFoods();
+    state.region = 'My Foods';
+    state.search = ''; if (el.search) el.search.value = '';
+    closeCustomForm();
+    renderRegionChips(); renderLibrary(); renderAll();
+    toast('✓ ' + saved.name + ' saved to My Foods');
+  }
+  function deleteCustomFood(id) {
+    const i = customFoods.findIndex(x => x.id === id); if (i < 0) return;
+    customFoods.splice(i, 1); saveCustomFoods();
+    const j = DISHES.findIndex(x => x.id === id); if (j >= 0) DISHES.splice(j, 1);
+    delete dishMap[id];
+    state.items = state.items.filter(it => it.id !== id);
+    if (!customFoods.length && state.region === 'My Foods') state.region = 'All';
+    renderRegionChips(); renderLibrary(); renderAll();
+    toast('Food removed');
   }
 
   function renderTray() {
     if (!state.items.length) {
-      el.trayItems.innerHTML = `<div class="empty-tray"><b>Your plate is empty 🍽️</b>Add a dish from the list, or tap a preset above. Then watch the curve build itself below.</div>`;
+      el.trayItems.innerHTML = `        <div class="empty-tray"><b>Your plate is empty 🍽️</b>Pick a dish from the list (tap <b>+ Add</b>), or tap a preset above. Then watch the curve build itself below.</div>`;
       el.trayTotals.innerHTML = '';
       el.clearTray.style.visibility = 'hidden';
       return;
@@ -407,6 +568,26 @@
       hideTooltip();
     }
     renderTargetNote(cur);
+    updateThaliBar();
+  }
+
+  /* Sticky bar: shows the plate summary from anywhere on the page. */
+  function updateThaliBar() {
+    if (!el.thaliBar) return;
+    const has = state.items.length > 0 && state.ev;
+    el.thaliBar.hidden = !has;
+    if (!has) return;
+    const cur = state.ev.current;
+    el.tbCount.textContent = '🍽️ ' + state.items.length + (state.items.length === 1 ? ' item' : ' items') + ' · ≈' + Math.round(cur.totals.kcal) + ' kcal';
+    el.tbRate.textContent = cur.rating.emoji + ' ' + cur.rating.label + ' · +' + Math.round(cur.peakRise) + ' mg/dL';
+    el.tbRate.className = 'tb-rate ' + cur.rating.key;
+    const panel = $('#resultPanel');
+    let visible = false;
+    if (panel) {
+      const r = panel.getBoundingClientRect();
+      visible = r.top < window.innerHeight - 90 && r.bottom > 90;
+    }
+    el.thaliBar.classList.toggle('in-view', visible);
   }
 
   /* Target line under the chart — depends on the medicine profile. */
@@ -571,7 +752,7 @@
     lines.push('🍽️ Plate estimate: ≈' + Math.round(cur.totals.kcal) + ' kcal · ' + Math.round(cur.totals.carbs) + ' g carbs · ' + Math.round(cur.totals.protein) + ' g protein · ' + Math.round(cur.totals.fibre) + ' g fibre · ' + fmtG(cur.totals.sugars) + ' g sugar');
     lines.push('');
     lines.push('Most nutrition apps know a bagel. Almost none know idli-sambar, rajma-chawal or a full Kerala sadya — or how they compare with a burger, pizza or fish and chips.');
-    lines.push('GlucoThali estimates your 2-hour sugar curve for 160 dishes from 18 cuisines — Indian, Western and world food. Then it lets you swap the plate — millets for rice, curd or salad on the side, veg first, a 15-minute walk — and watch the spike fall.');
+    lines.push('GlucoThali estimates your 2-hour sugar curve for 1011 dishes, drinks and snacks from 38 groups — Indian, Western and world food. You can also add your own food. Then it lets you swap the plate — millets for rice, curd or salad on the side, veg first, a 15-minute walk — and watch the spike fall.');
     lines.push('It is personal too: add your own readings, or set your diabetes medicine for the right target and safety notes.');
     lines.push('');
     lines.push('That 2 pm slump after a rice-heavy lunch finally has a number. 👀');
@@ -606,6 +787,27 @@
     const ta = box.querySelector('.cb-text');
     ta.value = txt;
     ta.focus(); ta.select();
+  }
+  function showIphoneGuide() {
+    let box = document.getElementById('iosBox');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'iosBox'; box.className = 'caption-box';
+      box.innerHTML = `<div class="cb-panel" role="dialog" aria-modal="true" aria-label="Install on iPhone">
+        <div class="cb-head"><b>Install on iPhone</b><button type="button" class="cb-close" aria-label="Close">✕</button></div>
+        <p class="ios-lead">Apple does not let a website send an app file like Android does. Make the iPhone app from Safari in 5 steps:</p>
+        <ol class="ios-steps">
+          <li>Open this site in <b>Safari</b>.</li>
+          <li>Tap the <b>Share</b> button (square with an up arrow).</li>
+          <li>Tap <b>Add to Home Screen</b>.</li>
+          <li>Tap <b>Add</b>.</li>
+          <li>Open GlucoThali from your home screen. It runs full screen and works offline.</li>
+        </ol>
+        <p class="cb-hint">A true App Store file (.ipa) needs an Apple Developer account (USD 99 each year) and a Mac. The home screen app is free and works the same way.</p>
+      </div>`;
+      document.body.appendChild(box);
+      box.addEventListener('click', (e) => { if (e.target === box || e.target.closest('.cb-close')) box.remove(); });
+    }
   }
   async function copyText(txt, okMsg) {
     try {
@@ -662,19 +864,49 @@
     toast(key === 'none' ? 'No diabetes medicine set' : 'Profile set: ' + MED_BY_KEY[key].chip);
   }
 
+  /* ---------------- body (man / woman) profile ---------------- */
+  function renderBody() {
+    if (!el.bodyChips) return;
+    const cur = state.personal.body || 'none';
+    el.bodyChips.innerHTML = BODIES.map(b =>
+      `<button type="button" class="med-chip${cur === b.key ? ' active' : ''}" role="radio" aria-checked="${cur === b.key}" data-body="${b.key}">${esc(b.chip)}</button>`
+    ).join('');
+    const b = BODIES.find(x => x.key === cur) || BODIES[0];
+    const tips = b.tips ? `<div class="body-sol"><b>What helps (the solution):</b><ul class="body-tips">${b.tips.map(t => '<li>' + esc(t) + '</li>').join('')}</ul></div>` : '';
+    el.bodyNote.innerHTML = `<div class="med-advice"><b>${esc(b.chip)}.</b> ${esc(b.note)}${tips}</div>`;
+  }
+  function setBody(key) {
+    const b = BODIES.find(x => x.key === key); if (!b) return;
+    state.personal.body = key;
+    const fromCgm = state.personal.source === 'cgm';
+    if (b.resp != null && !fromCgm) {
+      state.personal.sensitivity = b.resp;
+      state.personal.source = 'manual';
+    }
+    savePersonal();
+    syncPersonalControls();
+    renderBody();
+    renderAll();
+    renderPersonalBanner();
+    const msg = key === 'none' ? 'Body setting cleared'
+      : 'Body set: ' + b.chip + (fromCgm ? ' — your uploaded readings still set the curve' : (b.resp != null ? ' — starting response ×' + b.resp.toFixed(2) : ''));
+    toast(msg);
+  }
+
   function applyManual(live) {
     state.personal = {
       baseline: Number(el.fastingRange.value),
       sensitivity: Math.round(Number(el.sensRange.value) * 100) / 100,
       source: 'manual', points: 0,
-      med: state.personal.med || 'none'
+      med: state.personal.med || 'none',
+      body: state.personal.body || 'none'
     };
     savePersonal();
     if (live) refreshCurves(); else { refreshCurves(); toast('Curves updated with your numbers'); }
   }
   function resetPersonal() {
     state.personal = defaultPersonal(); savePersonal();
-    syncPersonalControls(); renderMed(); el.cgmStatus.textContent = ''; el.cgmStatus.className = 'cgm-status';
+    syncPersonalControls(); renderMed(); renderBody(); el.cgmStatus.textContent = ''; el.cgmStatus.className = 'cgm-status';
     renderAll(); renderPersonalBanner();
     toast('Back to a typical adult: fasting 95, response ×1.00, no medicine');
   }
@@ -683,7 +915,8 @@
       baseline: GT.clamp(Math.round(result.baseline), 70, 140),
       sensitivity: GT.clamp(Math.round(result.sensitivity * 20) / 20, 0.6, 1.6),
       source: 'cgm', points: result.count,
-      med: state.personal.med || 'none'
+      med: state.personal.med || 'none',
+      body: state.personal.body || 'none'
     };
     savePersonal();
     syncPersonalControls();
@@ -758,8 +991,10 @@
     if (state.active.has(id)) state.active.delete(id); else state.active.add(id);
     renderAll();
     if (state.active.has(id)) {
-      const s = state.ev.swapMap[id], cur = state.ev.current;
-      toast(s.icon + ' ' + s.label + ' — now ' + cur.rating.label.toLowerCase() + ' (+' + Math.round(cur.peakRise) + ' mg/dL)');
+      const s = state.ev.swapMap[id], cur = state.ev.current, base = state.ev.base;
+      const saved = base.peakRise > 0 ? Math.round(((base.peakRise - cur.peakRise) / base.peakRise) * 100) : 0;
+      const cheer = cur.rating.key === 'low' ? '🎉 Low spike! ' : '';
+      toast(cheer + s.icon + ' ' + s.label + ' — now ' + cur.rating.label.toLowerCase() + ' (+' + Math.round(cur.peakRise) + ' mg/dL)' + (saved > 0 ? ' · peak down ' + saved + '%' : ''));
     }
   }
 
@@ -773,11 +1008,45 @@
       photoModelPromise = (async () => {
         const mod = await import(PHOTO_LIB);
         mod.env.allowLocalModels = false;
-        return mod.pipeline('image-classification', PHOTO_MODEL, { dtype: 'q8' });
+        try {
+          return await mod.pipeline('image-classification', PHOTO_MODEL, { dtype: 'q8' });
+        } catch (e1) {
+          try {
+            return await mod.pipeline('image-classification', PHOTO_MODEL, {});
+          } catch (e2) {
+            return await mod.pipeline('image-classification', PHOTO_MODEL_FALLBACK, { dtype: 'q8' });
+          }
+        }
       })();
       photoModelPromise.catch(() => { photoModelPromise = null; });
     }
     return photoModelPromise;
+  }
+  /* Cut the middle of the photo to a square and make it 512 px.
+   * The dish is usually in the middle, so this helps the reader. */
+  function photoCropFile(file) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        try {
+          const w = img.naturalWidth, h = img.naturalHeight;
+          const s = Math.min(w, h);
+          const crop = s * 0.82;
+          const cv = document.createElement('canvas');
+          cv.width = 512; cv.height = 512;
+          cv.getContext('2d').drawImage(img, (w - crop) / 2, (h - crop) / 2, crop, crop, 0, 0, 512, 512);
+          const out = cv.toDataURL('image/jpeg', 0.92);
+          URL.revokeObjectURL(url);
+          resolve(out || null);
+        } catch (e) {
+          URL.revokeObjectURL(url);
+          resolve(null);
+        }
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); resolve(null); };
+      img.src = url;
+    });
   }
   function photoDishId(label) {
     const target = PHOTO_MAP[label];
@@ -822,14 +1091,16 @@
     photoSetPreview(f);
     if (el.photoResult) el.photoResult.hidden = true;
     state.photo = null;
-    photoSetStatus('loading', photoModelReady ? 'Reading your plate…' : 'Reading your plate… The first photo loads the food reader (about 35 MB). Your photo stays on this device.');
-    let dataUrl;
-    try { dataUrl = await fileToDataURL(f); } catch (e) { photoFail('Could not open that photo. Try another image file.'); return; }
+    photoSetStatus('loading', photoModelReady ? 'Reading your plate…' : 'Reading your plate… The first photo loads the food reader (about 90 MB). Your photo stays on this device.');
+    /* Let the status message show on screen before the heavy work starts. */
+    await new Promise(r => setTimeout(r, 50));
+    let dataUrl = await photoCropFile(f);
+    if (!dataUrl) { try { dataUrl = await fileToDataURL(f); } catch (e) { photoFail('Could not open that photo. Try another image file.'); return; } }
     let top;
     try {
       const clf = await loadPhotoModel();
       photoModelReady = true;
-      top = await clf(dataUrl, { topk: 5 });
+      top = await clf(dataUrl, { topk: 10 });
     } catch (e) {
       photoFail('Could not read this photo. The food reader needs an internet connection the first time. Pick the dish from the list below instead.');
       return;
@@ -863,7 +1134,7 @@
     const matchPct = Math.round((cand.score || 0) * 100);
     const low = matchPct < 35;
     const onPlate = state.items.some(it => it.id === d.id);
-    const alts = ph.candidates.filter(c => c.id !== d.id).slice(0, 3);
+    const alts = ph.candidates.filter(c => c.id !== d.id).slice(0, 4);
     el.photoResult.innerHTML = `
       <div class="pr-head">
         <span class="pr-tag${low ? ' low' : ''}">${low ? 'Low match — please check' : 'Best guess'} · ${matchPct}% match</span>
@@ -887,19 +1158,42 @@
   }
 
   /* ---------------- events ---------------- */
+  /* Wait a moment after typing stops, so the list does not rebuild on every key. */
+  let searchTimer = null;
   el.search.addEventListener('input', () => {
     state.search = el.search.value;
-    renderLibrary();
+    state.limit = 40;
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(renderLibrary, 110);
+  });
+  if (el.quickRow) el.quickRow.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-quick]'); if (!b) return;
+    el.search.value = b.dataset.quick;
+    state.search = b.dataset.quick;
+    state.region = 'All';
+    state.limit = 40;
+    renderRegionChips(); renderLibrary();
+    toast('Showing dishes with “' + b.dataset.quick + '”');
   });
   el.regionChips.addEventListener('click', (e) => {
     const b = e.target.closest('[data-region]'); if (!b) return;
     state.region = b.dataset.region;
+    state.limit = 40;
     renderRegionChips(); renderLibrary();
   });
   el.dishList.addEventListener('click', (e) => {
+    if (e.target.closest('[data-more]')) { state.limit += 80; renderLibrary(); return; }
+    const ed = e.target.closest('[data-edit-custom]');
+    if (ed) { openCustomForm(ed.dataset.editCustom); return; }
+    const del = e.target.closest('[data-del-custom]');
+    if (del) { if (window.confirm('Remove this food from your list?')) deleteCustomFood(del.dataset.delCustom); return; }
     const b = e.target.closest('[data-add]'); if (!b) return;
     addDish(b.dataset.add);
   });
+  if ($('#btnCustomFood')) $('#btnCustomFood').addEventListener('click', () => openCustomForm(null));
+  if ($('#customForm')) $('#customForm').addEventListener('submit', submitCustomForm);
+  if ($('#customCancel')) $('#customCancel').addEventListener('click', closeCustomForm);
+  if ($('#customCancel2')) $('#customCancel2').addEventListener('click', closeCustomForm);
   el.presetChips.addEventListener('click', (e) => {
     const b = e.target.closest('[data-preset]'); if (!b) return;
     setPreset(b.dataset.preset);
@@ -928,6 +1222,8 @@
     drawCardNow();
   }));
   $('#btnDownload').addEventListener('click', downloadCard);
+  if ($('#btnIphone')) $('#btnIphone').addEventListener('click', showIphoneGuide);
+  if ($('#footerIphone')) $('#footerIphone').addEventListener('click', (e) => { e.preventDefault(); showIphoneGuide(); });
   $('#btnShare').addEventListener('click', shareCard);
   $('#btnCopyLinkedIn').addEventListener('click', () => copyText(captionLinkedIn(), 'LinkedIn caption copied — paste it with your card'));
   $('#btnCopyWhatsApp').addEventListener('click', () => copyText(captionWhatsApp(), 'WhatsApp text copied — attach the card and send'));
@@ -945,6 +1241,10 @@
   if (el.medChips) el.medChips.addEventListener('click', (e) => {
     const b = e.target.closest('[data-med]'); if (!b) return;
     setMed(b.dataset.med);
+  });
+  if (el.bodyChips) el.bodyChips.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-body]'); if (!b) return;
+    setBody(b.dataset.body);
   });
   el.personalBanner.addEventListener('click', (e) => {
     if (e.target.closest('[data-act="reset-personal"]')) resetPersonal();
@@ -988,29 +1288,64 @@
     }
   });
 
+  let barTick = false;
   window.addEventListener('scroll', () => {
     $('.nav').classList.toggle('stuck', window.scrollY > 8);
+    if (!barTick) {
+      barTick = true;
+      requestAnimationFrame(() => { barTick = false; updateThaliBar(); });
+    }
   }, { passive: true });
+  window.addEventListener('resize', updateThaliBar, { passive: true });
+  if (el.tbGo) el.tbGo.addEventListener('click', () => {
+    const tray = $('.tray');
+    if (tray) tray.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  /* First-time guide: show once, hide after "Got it". */
+  if (el.tour) {
+    let done = false;
+    try { done = localStorage.getItem('glucothali.tour.v1') === 'done'; } catch (e) {}
+    el.tour.hidden = done;
+    if (el.tourClose) el.tourClose.addEventListener('click', () => {
+      el.tour.hidden = true;
+      try { localStorage.setItem('glucothali.tour.v1', 'done'); } catch (e) {}
+      toast('You are ready — enjoy your thali! 🍛');
+    });
+  }
 
   /* ---------------- boot ---------------- */
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') hideTooltip();
   });
 
-  /* Support tip and contact buttons — shown only when site-config.js has a link or email. */
+  /* Support tip and contact buttons — shown only when site-config.js has a link, UPI ID or email. */
   function initSupport() {
     const sec = $('#support');
     if (!sec) return;
     const supUrl = String(CFG.supportUrl || '').trim();
+    const upi = String(CFG.upiId || '').trim();
+    const upiName = String(CFG.upiName || '').trim();
     const em = String(CFG.contactEmail || '').trim();
     let show = false;
-    if (supUrl) {
-      const card = $('#supportTip'), link = $('#supportTipLink');
-      if (card && link) {
-        link.href = supUrl;
-        link.textContent = String(CFG.supportLabel || '').trim() || 'Support GlucoThali';
+    if (supUrl || upi) {
+      const card = $('#supportTip'), box = $('#upiBox'), urlBtn = $('#supportLinkUrl');
+      if (card) {
         card.hidden = false;
         show = true;
+        if (upi && box) {
+          const idText = $('#upiIdText'), upiLink = $('#supportTipLink');
+          if (idText) idText.textContent = upi;
+          if ($('#upiNameText')) $('#upiNameText').textContent = upiName ? 'Name: ' + upiName : '';
+          if (upiLink) upiLink.href = 'upi://pay?pa=' + encodeURIComponent(upi) + (upiName ? '&pn=' + encodeURIComponent(upiName) : '') + '&cu=INR';
+          box.hidden = false;
+          const copyBtn = $('#btnCopyUpi');
+          if (copyBtn) copyBtn.addEventListener('click', () => copyText(upi, 'UPI ID copied — paste it in your UPI app'));
+        }
+        if (supUrl && urlBtn) {
+          urlBtn.href = supUrl;
+          urlBtn.textContent = String(CFG.supportLabel || '').trim() || 'Support GlucoThali';
+          urlBtn.hidden = false;
+        }
       }
     }
     if (em) {
@@ -1030,7 +1365,9 @@
     el.statDishes.textContent = DISHES.length;
     syncPersonalControls();
     renderMed();
+    renderBody();
     renderPersonalBanner();
+    renderLibrary();
     setPreset('idli-sambar');
     fontsReady().then(() => { if (state.ev) drawCardNow(); });
   }
