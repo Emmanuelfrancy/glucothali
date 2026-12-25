@@ -57,8 +57,8 @@
   const BODIES = [
     { key:'none', chip:'Prefer not to say', resp:null,
       note:'No body setting is used. Your curve uses the typical adult: fasting 95 mg/dL and response ×1.00. If you know your own readings, add them below or upload a CGM file — they beat any average.' },
-    { key:'female', chip:'Woman', resp:1.05,
-      note:'Two things are true at the same time. Before menopause, oestrogen helps insulin work well, so women are often a little more insulin sensitive than men of the same age and fitness. But after a meal or a sugary drink, women more often show a higher sugar rise. The rise can also shift with the monthly cycle, pregnancy and menopause. PCOS raises the risk of type 2 diabetes. The app sets a starting response of ×1.05 for meal rise (a small nudge, not a rule).',
+    { key:'female', chip:'Woman', resp:null,
+      note:'Women can see a higher sugar rise after a meal. It can also shift with the monthly cycle, pregnancy and menopause. PCOS raises the risk of type 2 diabetes. The app does not change your sugar numbers for this. Use the tips below and your own readings.',
       tips:[
         'Eat protein, curd or salad first. Then eat the rice or roti. This slows the sugar rise.',
         'Take a 10-minute walk after the meal. Your muscles use sugar without extra insulin.',
@@ -67,8 +67,8 @@
         'PCOS, thyroid trouble or planning a pregnancy? Ask your doctor about a sugar test and your targets.',
         'Upload CGM or glucometer readings from a few days. Your own numbers replace this starting point.'
       ] },
-    { key:'male', chip:'Man', resp:1.0,
-      note:'Men usually carry more muscle than women. Muscle takes sugar out of the blood, which helps. But men more often store fat around the organs (belly fat). That fat raises insulin resistance. Men also more often have high fasting sugar, while women more often have high sugar after a meal or a glucose drink. The app keeps the typical adult response at ×1.00. The tips below are the solution.',
+    { key:'male', chip:'Man', resp:null,
+      note:'Men more often have high fasting sugar and often store fat around the organs (belly fat). That fat raises insulin resistance. The app does not change your sugar numbers for this. Use the tips below and your own readings.',
       tips:[
         'Eat protein, curd or salad first. Then eat the rice or roti.',
         'Take a 10-minute walk after the meal.',
@@ -208,7 +208,7 @@
     if (p.source === 'cgm') return { text: 'Using <b>' + p.points + ' uploaded readings</b>: fasting ≈ <b>' + p.baseline + ' mg/dL</b>, response <b>×' + p.sensitivity.toFixed(2) + '</b>.' + medTxt + bodyTxt + ' Every curve, swap and card below uses your numbers.', cls: 'cgm' };
     if (p.source === 'manual') return { text: 'Using <b>your numbers</b>: fasting <b>' + p.baseline + ' mg/dL</b>, response <b>×' + p.sensitivity.toFixed(2) + '</b>.' + medTxt + bodyTxt + ' Every curve, swap and card below uses your numbers.', cls: 'manual' };
     if (hasMeds) return { text: 'Profile set to <b>' + esc(med.label) + '</b>.' + bodyTxt + ' Targets and safety notes below fit you. Add your numbers or CGM readings for a personal curve.', cls: 'med' };
-    if (p.body === 'female' || p.body === 'male') return { text: 'Body set to <b>' + (p.body === 'female' ? 'Woman' : 'Man') + '</b> (response <b>×' + p.sensitivity.toFixed(2) + '</b>). Add your numbers or CGM readings to make the curve personal.', cls: 'manual' };
+    if (p.body === 'female' || p.body === 'male') return { text: 'Body set to <b>' + (p.body === 'female' ? 'Woman' : 'Man') + '</b>. This only changes the tips shown. Your sugar numbers did not change.', cls: 'med' };
     return null;
   }
 
@@ -534,13 +534,14 @@
     const showBase = ev.active.length > 0 && Math.abs(base.peakRise - cur.peakRise) > 0.6;
     const r = cur.rating;
     const riseTxt = '+' + Math.round(cur.peakRise);
+    const lo = Math.round(cur.peakRise * 0.7), hi = Math.round(cur.peakRise * 1.3);
     state.showBase = showBase;
 
     // rating badge
     let sub;
     if (showBase) {
       const saved = base.peakRise > 0 ? Math.round(((base.peakRise - cur.peakRise) / base.peakRise) * 100) : 0;
-      sub = 'was ' + base.rating.label.toLowerCase() + ' (+' + Math.round(base.peakRise) + ') · ' + (saved > 0 ? 'peak down ' + saved + '%' : 'now higher') + ' with swaps';
+      sub = 'was ' + base.rating.label.toLowerCase() + ' (+' + Math.round(base.peakRise) + ') · ' + (saved > 0 ? 'peak down about ' + saved + '%' : 'now higher') + ' with swaps (estimate)';
     } else {
       sub = r.blurb;
     }
@@ -554,9 +555,9 @@
       if (el.targetNote) { el.targetNote.hidden = true; el.targetNote.innerHTML = ''; }
       el.resultSub.textContent = 'Pick a dish from the list to draw your curve.';
     } else {
-      el.resultSub.textContent = 'Estimated from the carbs, fibre, protein and fat on your plate. Hover the curve to read any minute.';
+      el.resultSub.textContent = 'Model estimate from the carbs, fibre, protein and fat on your plate — not a measurement. The peak is a range, about +' + lo + ' to +' + hi + ' mg/dL (±30%). It has not been checked against your own meter. Hover the curve to read any minute.';
       el.metrics.innerHTML = `
-        <div class="metric"><b>${riseTxt}<small>mg/dL</small></b><span>Peak rise</span></div>
+        <div class="metric"><b>${riseTxt}<small>mg/dL</small></b><span>Peak rise</span><small class="m-range">range +${lo} to +${hi}</small></div>
         <div class="metric"><b>${cur.peakTime}<small>min</small></b><span>Peak time</span></div>
         <div class="metric"><b>${cur.at120}<small>mg/dL</small></b><span>At 2 hours</span></div>
         <div class="metric"><b>≈${Math.round(cur.totals.kcal)}<small>kcal</small></b><span>Calories</span></div>`;
@@ -631,11 +632,11 @@
       const p = ev.previews[s.id];
       let dTxt = 'no change', dCls = 'flat';
       if (active) {
-        if (p.deltaPct > 0) { dTxt = 'saves ' + p.deltaPct + '% peak'; dCls = ''; }
-        else if (p.deltaPct < 0) { dTxt = 'adds ' + Math.abs(p.deltaPct) + '% peak'; dCls = 'rise'; }
+        if (p.deltaPct > 0) { dTxt = 'saves ≈' + p.deltaPct + '% peak (est.)'; dCls = ''; }
+        else if (p.deltaPct < 0) { dTxt = 'adds ≈' + Math.abs(p.deltaPct) + '% peak (est.)'; dCls = 'rise'; }
       } else {
-        if (p.deltaPct < 0) { dTxt = '−' + Math.abs(p.deltaPct) + '% peak'; dCls = ''; }
-        else if (p.deltaPct > 0) { dTxt = '+' + p.deltaPct + '% peak'; dCls = 'rise'; }
+        if (p.deltaPct < 0) { dTxt = '≈−' + Math.abs(p.deltaPct) + '% peak (est.)'; dCls = ''; }
+        else if (p.deltaPct > 0) { dTxt = '≈+' + p.deltaPct + '% peak (est.)'; dCls = 'rise'; }
       }
       // calorie change this tweak makes to the whole plate (only when it changes much)
       const dk = p.deltaKcal || 0;
@@ -878,18 +879,13 @@
   function setBody(key) {
     const b = BODIES.find(x => x.key === key); if (!b) return;
     state.personal.body = key;
-    const fromCgm = state.personal.source === 'cgm';
-    if (b.resp != null && !fromCgm) {
-      state.personal.sensitivity = b.resp;
-      state.personal.source = 'manual';
-    }
     savePersonal();
     syncPersonalControls();
     renderBody();
     renderAll();
     renderPersonalBanner();
     const msg = key === 'none' ? 'Body setting cleared'
-      : 'Body set: ' + b.chip + (fromCgm ? ' — your uploaded readings still set the curve' : (b.resp != null ? ' — starting response ×' + b.resp.toFixed(2) : ''));
+      : 'Body set: ' + b.chip + ' — tips updated. Your sugar numbers did not change.';
     toast(msg);
   }
 
@@ -1088,6 +1084,10 @@
     input.value = '';
     if (!/^image\//.test(f.type || '')) { photoFail('That file is not an image. Choose a photo of your dish.'); return; }
     if (f.size > 15 * 1024 * 1024) { photoFail('That photo is over 15 MB. Try a smaller photo.'); return; }
+    if (!photoModelReady && !photoModelPromise) {
+      const ok = window.confirm('The food reader is about 90 MB and downloads once. Use Wi-Fi if you can.\n\nIt knows 101 world dishes (Food-101: pizza, burger, sushi, salad, curry and similar). It cannot recognise idli, dosa, sambar, biryani or most Indian dishes.\n\nDownload the food reader now?');
+      if (!ok) { photoSetStatus('info', 'Photo check skipped. Pick your dish from the list below — it works for every dish, including Indian food.'); return; }
+    }
     photoSetPreview(f);
     if (el.photoResult) el.photoResult.hidden = true;
     state.photo = null;
@@ -1102,7 +1102,7 @@
       photoModelReady = true;
       top = await clf(dataUrl, { topk: 10 });
     } catch (e) {
-      photoFail('Could not read this photo. The food reader needs an internet connection the first time. Pick the dish from the list below instead.');
+      photoFail('Could not read this photo. The food reader needs an internet connection the first time. Pick the dish from the list below instead — the list has all 1011 dishes.');
       return;
     }
     if (!Array.isArray(top)) top = top ? [top] : [];
@@ -1112,7 +1112,7 @@
       if (id && !cands.some(c => c.id === id)) cands.push({ id, label: r.label, score: Number(r.score) || 0 });
     });
     if (!cands.length) {
-      photoFail('I could not match that photo to a dish. Pick the dish from the list below and search for it.');
+      photoFail('I could not match that photo to a dish. The reader only knows 101 world dishes (Food-101) and not Indian dishes like idli, dosa or biryani. Pick the dish from the list below and search for it.');
       return;
     }
     const best = cands[0];

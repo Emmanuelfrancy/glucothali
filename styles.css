@@ -500,6 +500,19 @@ img, svg { display: block; }
 .support-card .btn { display: inline-flex; }
 .support-card [hidden] { display: none !important; }
 .footer-copy { font-size: 12.5px; color: #7a655b; margin-top: 10px; line-height: 1.6; }
+.footer-link { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
+/* collapsible long sections */
+.fold { margin: 8px 0 0; }
+.fold > summary { cursor: pointer; font-weight: 700; font-size: 15px; color: #b94a12; padding: 8px 0; }
+.fold[open] > summary { margin-bottom: 14px; }
+.fold.small > summary { font-size: 13.5px; padding: 4px 0; }
+.fold p { font-size: 13.5px; color: #5a463e; line-height: 1.55; margin: 0 0 8px; }
+.install-steps { margin-top: 10px; max-width: 820px; }
+.install-steps p { margin: 0 0 6px; }
+/* photo check warning */
+.photo-warn { margin: 12px 0 14px; padding: 12px 14px; border-radius: 14px; background: #FFF4D6; border: 1px solid #F1D08A; font-size: 13.5px; line-height: 1.55; color: #5a463e; }
+.photo-warn b { color: #7a3a10; }
+.metric .m-range { display: block; margin-top: 3px; font-size: 10.5px; font-weight: 700; letter-spacing: 0; text-transform: none; color: #8a6a5c; white-space: nowrap; }
 .footer-copy a { color: inherit; text-decoration: underline; }
 .upi-box { margin-top: 4px; }
 .upi-label { display: block; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #8a6a5c; margin-bottom: 6px; }

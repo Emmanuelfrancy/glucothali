@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800;9..144,900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=34">
+  <link rel="stylesheet" href="styles.css?v=35">
 </head>
 <body>
   <div class="bg-decor" aria-hidden="true">
@@ -56,7 +56,7 @@
       <div class="hero-copy">
         <span class="eyebrow"><span class="dot"></span> Indian, Western &amp; world plates</span>
         <h1>See your <span class="hl">sugar spike</span> before the first bite.</h1>
-        <p class="lede">Snap a photo of your plate. Or pick idli-sambar, a burger, sushi, shawarma, nasi lemak, adobo or jollof rice from 38 kitchens and 1011 dishes: 116 Kerala dishes, a ⭐ Kerala Favourites chip, a World Staples menu with the most-eaten dish of 55 more countries, and new Cakes &amp; Desserts and Biscuits &amp; Bakes groups, plus over 200 snacks and drinks. See carbs, calories, protein, fibre and sugar, watch your 2-hour curve, then swap it — and watch the spike fall.</p>
+        <p class="lede">Pick your meal, see its estimated 2-hour sugar curve, and find swaps that lower the spike.</p>
         <div class="hero-cta">
           <a class="btn primary" href="#photo">📷 Photo your plate</a>
           <a class="btn ghost" href="#builder">Build your thali <span aria-hidden="true">→</span></a>
@@ -119,12 +119,13 @@
         <div class="photo-copy">
           <span class="eyebrow"><span class="dot"></span> New · Photo check</span>
           <h2 class="section-title" id="photoTitle">Snap your plate. <span class="hl">See the numbers.</span></h2>
-          <p class="section-lede">Take a photo of one dish. The photo reader runs on your device, so your photo is not uploaded. It reads the dish, shows how sure it is and lists other likely dishes to pick from. Then you see <b>carbs, calories, protein, fibre and sugar</b>, the 2-hour curve and swaps for that dish.</p>
+          <p class="section-lede">Take a photo of one dish. The photo reader runs on your device, so your photo is not uploaded. It shows how sure it is and lists other likely dishes to pick from.</p>
+          <div class="photo-warn"><b>Read this first.</b> The food reader is about <b>90 MB</b>. It downloads once, only when you take your first photo, so use Wi-Fi if you can. It knows only <b>101 world dishes</b> from the Food-101 set, such as pizza, burger, sushi, salad, curry, soup and cake. It <b>cannot recognise idli, dosa, sambar, puttu, biryani or most Indian dishes</b>. For those, pick the dish from the list below.</div>
           <div class="photo-actions">
             <label class="btn primary photo-btn">📷 Take photo<input id="photoCamera" type="file" accept="image/*" capture="environment" hidden></label>
             <label class="btn ghost photo-btn">🖼 Choose photo<input id="photoFile" type="file" accept="image/*" hidden></label>
           </div>
-          <p class="photo-fine">One dish per photo works best. Fill the frame with the plate. The first photo downloads the food reader (about 90 MB) and needs internet. The guess is not always right — if it is wrong, tap another dish in the list under the photo or search all dishes.</p>
+          <p class="photo-fine">One dish per photo works best. Fill the frame with the plate. The guess is not always right — if it is wrong, tap another dish in the list under the photo or search all dishes.</p>
         </div>
         <div class="photo-stage" id="photoStage">
           <div class="photo-placeholder" id="photoPlaceholder"><span aria-hidden="true">📸</span><b>Your photo appears here</b><small>Then you get 5 numbers: carbs, calories, protein, fibre and sugar.</small></div>
@@ -283,7 +284,10 @@
       <div class="personal-grid">
         <div class="panel personal-card body-card">
           <h3>Your body (man / woman)</h3>
-          <p class="personal-text">Men and women handle sugar in different ways. Before menopause, women are often a little more insulin sensitive than men of the same age and fitness. But after a meal, women more often show a higher sugar rise. Men usually have more muscle, which takes sugar out of the blood, but men also more often store fat around the organs, which raises insulin resistance. Men more often have high fasting sugar. Women more often have high sugar after a meal or a glucose drink. Women's sugar can also shift with the monthly cycle, pregnancy and menopause. PCOS raises diabetes risk. Pick one. The app sets a safe starting point and shows what helps. Your own readings always win.</p>
+          <p class="personal-text">Men and women handle sugar a little differently. Pick one to see what helps. It does not change your sugar numbers.</p>
+          <details class="fold small"><summary>Why this matters</summary>
+            <p class="personal-text">Before menopause, women are often a little more insulin sensitive than men of the same age and fitness. But after a meal, women more often show a higher sugar rise. Men usually have more muscle, which takes sugar out of the blood, but men also more often store fat around the organs, which raises insulin resistance. Men more often have high fasting sugar. Women more often have high sugar after a meal or a glucose drink. Women's sugar can also shift with the monthly cycle, pregnancy and menopause. PCOS raises diabetes risk. These are averages: your own readings matter more than your sex.</p>
+          </details>
           <div class="med-chips" id="bodyChips" role="radiogroup" aria-label="Body type"></div>
           <div class="body-note med-note" id="bodyNote" aria-live="polite"></div>
         </div>
@@ -333,6 +337,7 @@
         <h2 class="section-title" id="guideTitle">How to use <span class="hl">GlucoThali.</span></h2>
         <p class="section-lede">It takes about 30 seconds. Use it the same way on the website, the Android app and the iPhone home screen app. No sign-up. No ads.</p>
       </div>
+      <details class="fold"><summary>Open the 3-step user guide</summary>
       <div class="guide-grid">
         <div class="how-card guide-card">
           <h3>1 · Check a meal</h3>
@@ -342,7 +347,7 @@
             <li><b>Set the portion.</b> In <b>Your thali</b>, use − and +. One unit is the serving shown.</li>
             <li><b>Read your curve.</b> <b>Your 2-hour sugar curve</b> shows a Low, Medium or High spike and the peak rise. You also see carbs, calories, protein, fibre and sugar.</li>
             <li><b>Try a swap.</b> Tap <b>Apply</b> on any swap (curd, salad, veg first, half portion, a 15-minute walk). Watch the peak fall. Tap <b>Undo all</b> to go back.</li>
-            <li><b>Photo check (optional).</b> Tap <b>Photo your plate</b> and take a photo of one dish. The first photo downloads the food reader (about 90 MB). The reader guesses the dish. If the guess is wrong, tap the right dish in the list under the photo.</li>
+            <li><b>Photo check (optional).</b> Tap <b>Photo your plate</b> and take a photo of one dish. The first photo asks before it downloads the food reader (about 90 MB), then guesses the dish. It knows only 101 world dishes (Food-101) and cannot recognise idli, dosa, sambar, biryani or most Indian dishes. For those, pick the dish from the list.</li>
             <li><b>Share.</b> In <b>Your plate, Wrapped</b>, pick Portrait or Wide, then tap <b>Download card</b> or <b>Share</b>.</li>
           </ol>
         </div>
@@ -352,7 +357,7 @@
           <ol class="guide-list">
             <li><b>Fasting / before-meal glucose.</b> Drag the slider. Put your usual morning reading before food. Normal is about 70–99 mg/dL. The slider goes from 70 to 140.</li>
             <li><b>Your sugar response.</b> Drag the slider. <b>Gentle ×0.6</b> means your sugar rises less. <b>Typical ×1.00</b> means an average adult. <b>Strong ×1.6</b> means your sugar rises more. If you do not know, keep Typical.</li>
-            <li><b>Your body (man / woman).</b> Pick one chip in <b>Your body</b>. <b>Woman</b> sets a starting response of ×1.05 (meal rises can be a little higher in women, and they shift with the cycle, pregnancy and menopause). <b>Man</b> keeps ×1.00 (more muscle, but belly fat raises insulin resistance, and men more often have high fasting sugar). The card then lists what helps: protein or salad first, a 10-minute walk after the meal, a smaller carb portion, weights, and a check with your doctor for PCOS, thyroid, pregnancy or menopause. Uploaded CGM readings override this starting point.</li>
+            <li><b>Your body (man / woman).</b> Pick one chip in <b>Your body</b>. It does not change your sugar numbers. It changes the tips shown: protein or salad first, a 10-minute walk after the meal, a smaller carb portion, weights, and a check with your doctor for PCOS, thyroid, pregnancy or menopause. Tap <b>Why this matters</b> for the full facts. Your own readings always win.</li>
             <li><b>Tap “Use these numbers”.</b> Your curves, swaps and share card now use your numbers. The app keeps them on your device.</li>
             <li><b>Check the green banner.</b> It shows the numbers in use. Tap <b>Reset</b> or <b>Reset to typical adult</b> to go back to fasting 95 and response ×1.00.</li>
             <li><b>Upload CGM or glucometer readings (optional).</b> Choose a CSV or text file with one reading per row: <code>2026-12-17 08:30,118</code>. mg/dL and mmol/L both work. The app reads your fasting level and your response from the file. Tap <b>Try sample CGM data</b> to see an example.</li>
@@ -370,6 +375,7 @@
           <div class="guide-warn"><b>Important:</b> GlucoThali gives estimates for learning. It is not a medical device and it does not give medical advice. Never change your medicine or dose based on this app. Talk to your doctor first.</div>
         </div>
       </div>
+      </details>
     </section>
 
     <!-- ============ HOW ============ -->
@@ -378,6 +384,7 @@
         <span class="eyebrow"><span class="dot"></span> Under the hood</span>
         <h2 class="section-title">Simple model. <span class="hl">Honest limits.</span></h2>
       </div>
+      <details class="fold"><summary>Open: how the estimate works, accuracy and sources</summary>
       <div class="how-grid">
           <div class="how-card">
           <span class="how-num">01</span>
@@ -388,6 +395,7 @@
           <span class="how-num">02</span>
           <h3>Two hours, minute by minute</h3>
           <p>A small two-compartment model puts sugar into the blood at the gut's pace and clears it at a steady rate. The peak rise sets your rating: low under 30 mg/dL, medium up to 48, high above.</p>
+          <p><b>How accurate is it?</b> We have not yet checked this model against real glucometer or CGM readings meal by meal. Treat the peak as a rough guide, not a number: the app shows a range of about ±30% around the peak. Test your own meals with your meter to learn your real response.</p>
         </div>
         <div class="how-card">
           <span class="how-num">03</span>
@@ -406,10 +414,11 @@
           <li><b>Targets &amp; low blood sugar:</b> <a href="https://diabetes.org/living-with-diabetes/hypoglycemia-low-blood-glucose/symptoms-treatment" target="_blank" rel="noopener">American Diabetes Association</a> (targets, signs of a low, 15-15 rule) and <a href="https://idf.org/media/uploads/2025/04/IDF_Rec_2025.pdf" target="_blank" rel="noopener">International Diabetes Federation 2025</a>.</li>
           <li><b>Calories:</b> estimated per dish from carbs, protein and fat with the standard 4 / 4 / 9 rule (Atwater factors). Real recipes vary, so treat the number as a guide, not a label.</li>
           <li><b>Sugars:</b> estimated total sugars per serving (added sugar plus natural milk, fruit and vegetable sugars), from typical recipes. These are estimates, not lab labels.</li>
-          <li><b>Photo check:</b> a food image model (fine-tuned on Food-101, 101 dish types) runs in your browser and guesses the dish. Your photo is not uploaded. Nutrition comes from this site's dish table. The model does not see portion size — set portions in “Your thali”. It is a guess, not a measurement.</li>
+          <li><b>Photo check:</b> a food image model (fine-tuned on Food-101, 101 world dish types such as pizza, burger, sushi, salad and cake) runs in your browser and guesses the dish. Your photo is not uploaded. It cannot recognise idli, dosa, sambar, biryani or most Indian dishes — use the dish list for those. Nutrition comes from this site's dish table. The model does not see portion size — set portions in “Your thali”. It is a guess, not a measurement.</li>
           <li><b>Medicine notes:</b> NICE / BNF and NHS guidance on metformin, sulfonylureas and insulin.</li>
         </ul>
       </div>
+      </details>
     </section>
 
     <!-- ============ SUPPORT / WORK WITH US (shown only when site-config.js has a link or email) ============ -->
@@ -450,7 +459,11 @@
       <p>See your thali before you eat it.</p>
       <p class="footer-credit">Created by <b>Emmanuel Francis</b></p>
     </div>
-    <p class="footer-note">Educational estimates only · Not medical advice · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="GlucoThali.apk" download="GlucoThali.apk">Android app</a> · <a href="#" id="footerIphone">iPhone app</a> · Made with 🧡 for kitchens everywhere</p>
+    <p class="footer-note">Educational estimates only · Not medical advice · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="GlucoThali.apk" download="GlucoThali.apk">Android app</a> · <button type="button" class="footer-link" id="footerIphone">iPhone app</button> · Made with 🧡 for kitchens everywhere</p>
+    <details class="fold small install-steps"><summary>How to install the app (Android and iPhone)</summary>
+      <p><b>Android:</b> tap “Android app” to download GlucoThali.apk, open the file, and if Android asks, allow “Install unknown apps” for your browser, then tap Install. You can also open the site in Chrome, tap the menu (3 dots), then “Install app” or “Add to Home screen”. The app is not on Google Play yet.</p>
+      <p><b>iPhone:</b> open the site in Safari, tap Share, then “Add to Home Screen”, then Add. Apple does not allow a direct app file from a website.</p>
+    </details>
     <p class="footer-copy">© 2026 Emmanuel Francis. All rights reserved. <a href="terms.html#copyright">Copyright &amp; use</a> — want to use the code or data? Ask first: <a href="mailto:emmanuelfrancis2909@gmail.com?subject=GlucoThali%20code%20permission">emmanuelfrancis2909@gmail.com</a></p>
   </footer>
 
@@ -464,10 +477,10 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=34"></script>
-  <script src="engine.js?v=34"></script>
-  <script src="card.js?v=34"></script>
-  <script src="site-config.js?v=34"></script>
-  <script src="app.js?v=34"></script>
+  <script src="data.js?v=35"></script>
+  <script src="engine.js?v=35"></script>
+  <script src="card.js?v=35"></script>
+  <script src="site-config.js?v=35"></script>
+  <script src="app.js?v=35"></script>
 </body>
 </html>
