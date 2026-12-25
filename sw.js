@@ -1,16 +1,16 @@
 /* © 2026 Emmanuel Francis — GlucoThali. All rights reserved. Do not copy or reuse without written permission. Contact: emmanuelfrancis2909@gmail.com */
-const CACHE = 'glucothali-v28';
+const CACHE = 'glucothali-v29';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=39',
-  './data.js?v=39',
-  './engine.js?v=39',
-  './card.js?v=39',
-  './app.js?v=39',
-  './gt3d.js?v=39',
+  './styles.css?v=40',
+  './data.js?v=40',
+  './engine.js?v=40',
+  './card.js?v=40',
+  './app.js?v=40',
+  './gt3d.js?v=40',
   './three.module.min.js',
-  './site-config.js?v=39',
+  './site-config.js?v=40',
   './privacy.html',
   './terms.html',
   './manifest.webmanifest',
