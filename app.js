@@ -1183,7 +1183,7 @@
   let searchTimer = null;
   el.search.addEventListener('input', () => {
     state.search = el.search.value;
-    state.limit = 40;
+    state.limit = (state.region === 'Kerala' || state.region === KERALA_FAV) ? 200 : 40;
     clearTimeout(searchTimer);
     searchTimer = setTimeout(renderLibrary, 110);
   });
@@ -1199,7 +1199,7 @@
   el.regionChips.addEventListener('click', (e) => {
     const b = e.target.closest('[data-region]'); if (!b) return;
     state.region = b.dataset.region;
-    state.limit = 40;
+    state.limit = (state.region === 'Kerala' || state.region === KERALA_FAV) ? 200 : 40;
     renderRegionChips(); renderLibrary();
   });
   el.dishList.addEventListener('click', (e) => {
