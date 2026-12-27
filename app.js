@@ -82,7 +82,7 @@
 
   /* Photo check — an on-device food classifier (Food-101) guesses the dish.
    * Nutrition comes from this site's dish table. Photo-only dishes below cover
-   * common foods that are not in the 1011-dish library. */
+   * common foods that are not in the main dish library. */
   const PHOTO_LIB = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.6';
   /* Stronger Swin-Base Food-101 model (about 92% top-1). The old tiny model is the fallback. */
   const PHOTO_MODEL = 'onnx-community/swin-finetuned-food101-ONNX';
@@ -773,7 +773,7 @@
     lines.push('🍽️ Plate estimate: ≈' + Math.round(cur.totals.kcal) + ' kcal · ' + Math.round(cur.totals.carbs) + ' g carbs · ' + Math.round(cur.totals.protein) + ' g protein · ' + Math.round(cur.totals.fibre) + ' g fibre · ' + fmtG(cur.totals.sugars) + ' g sugar');
     lines.push('');
     lines.push('Most nutrition apps know a bagel. Almost none know idli-sambar, rajma-chawal or a full Kerala sadya — or how they compare with a burger, pizza or fish and chips.');
-    lines.push('GlucoThali estimates your 2-hour sugar curve for 1011 dishes, drinks and snacks from 38 groups — Indian, Western and world food. You can also add your own food. Then it lets you swap the plate — millets for rice, curd or salad on the side, veg first, a 15-minute walk — and watch the spike fall.');
+    lines.push('GlucoThali estimates your 2-hour sugar curve for ' + DISHES.length.toLocaleString('en-US') + ' dishes, drinks and snacks from ' + REGIONS.length + ' groups — Indian, Western and world food. You can also add your own food. Then it lets you swap the plate — millets for rice, curd or salad on the side, veg first, a 15-minute walk — and watch the spike fall.');
     lines.push('It is personal too: add your own readings, or set your diabetes medicine for the right target and safety notes.');
     lines.push('');
     lines.push('That 2 pm slump after a rice-heavy lunch finally has a number. 👀');
@@ -809,12 +809,25 @@
     ta.value = txt;
     ta.focus(); ta.select();
   }
-  function showIphoneGuide() {
-    let box = document.getElementById('iosBox');
-    if (!box) {
-      box = document.createElement('div');
-      box.id = 'iosBox'; box.className = 'caption-box';
-      box.innerHTML = `<div class="cb-panel" role="dialog" aria-modal="true" aria-label="Install on iPhone">
+  function showInstallGuide(mode) {
+    const android = mode === 'android';
+    if ($('#iosBox')) $('#iosBox').remove();
+    const box = document.createElement('div');
+    box.id = 'iosBox'; box.className = 'caption-box';
+    box.innerHTML = android
+      ? `<div class="cb-panel" role="dialog" aria-modal="true" aria-label="Install on Android">
+        <div class="cb-head"><b>Install on Android</b><button type="button" class="cb-close" aria-label="Close">✕</button></div>
+        <p class="ios-lead">GlucoThali installs from your browser. It is not on Google Play yet. In Chrome:</p>
+        <ol class="ios-steps">
+          <li>Open this site in <b>Chrome</b>.</li>
+          <li>Tap the <b>menu</b> (3 dots, top right).</li>
+          <li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li>
+          <li>Tap <b>Install</b> (or <b>Add</b>).</li>
+          <li>Open GlucoThali from your home screen. It runs full screen and works offline.</li>
+        </ol>
+        <p class="cb-hint">A Google Play version needs a developer account and a test period. It is not published yet.</p>
+      </div>`
+      : `<div class="cb-panel" role="dialog" aria-modal="true" aria-label="Install on iPhone">
         <div class="cb-head"><b>Install on iPhone</b><button type="button" class="cb-close" aria-label="Close">✕</button></div>
         <p class="ios-lead">Apple does not let a website send an app file like Android does. Make the iPhone app from Safari in 5 steps:</p>
         <ol class="ios-steps">
@@ -826,9 +839,8 @@
         </ol>
         <p class="cb-hint">A true App Store file (.ipa) needs an Apple Developer account (USD 99 each year) and a Mac. The home screen app is free and works the same way.</p>
       </div>`;
-      document.body.appendChild(box);
-      box.addEventListener('click', (e) => { if (e.target === box || e.target.closest('.cb-close')) box.remove(); });
-    }
+    document.body.appendChild(box);
+    box.addEventListener('click', (e) => { if (e.target === box || e.target.closest('.cb-close')) box.remove(); });
   }
   async function copyText(txt, okMsg) {
     try {
@@ -1123,7 +1135,7 @@
       photoModelReady = true;
       top = await clf(dataUrl, { topk: 10 });
     } catch (e) {
-      photoFail('Could not read this photo. The food reader needs an internet connection the first time. Pick the dish from the list below instead — the list has all 1011 dishes.');
+      photoFail('Could not read this photo. The food reader needs an internet connection the first time. Pick the dish from the list below instead — the list has all ' + DISHES.length.toLocaleString('en-US') + ' dishes.');
       return;
     }
     if (!Array.isArray(top)) top = top ? [top] : [];
@@ -1251,8 +1263,10 @@
     drawCardNow();
   }));
   $('#btnDownload').addEventListener('click', downloadCard);
-  if ($('#btnIphone')) $('#btnIphone').addEventListener('click', (e) => { e.preventDefault(); showIphoneGuide(); });
-  if ($('#footerIphone')) $('#footerIphone').addEventListener('click', (e) => { e.preventDefault(); showIphoneGuide(); });
+  if ($('#btnIphone')) $('#btnIphone').addEventListener('click', (e) => { e.preventDefault(); showInstallGuide('ios'); });
+  if ($('#footerIphone')) $('#footerIphone').addEventListener('click', (e) => { e.preventDefault(); showInstallGuide('ios'); });
+  if ($('#btnAndroid')) $('#btnAndroid').addEventListener('click', (e) => { e.preventDefault(); showInstallGuide('android'); });
+  if ($('#footerAndroid')) $('#footerAndroid').addEventListener('click', (e) => { e.preventDefault(); showInstallGuide('android'); });
   $('#btnShare').addEventListener('click', shareCard);
   $('#btnCopyLinkedIn').addEventListener('click', () => copyText(captionLinkedIn(), 'LinkedIn caption copied — paste it with your card'));
   $('#btnCopyWhatsApp').addEventListener('click', () => copyText(captionWhatsApp(), 'WhatsApp text copied — attach the card and send'));
@@ -1420,7 +1434,8 @@
 
   function boot() {
     initSupport();
-    el.statDishes.textContent = DISHES.length;
+    el.statDishes.textContent = DISHES.length.toLocaleString('en-US');
+    if ($('#statGroups')) $('#statGroups').textContent = REGIONS.length;
     syncPersonalControls();
     renderMed();
     renderBody();

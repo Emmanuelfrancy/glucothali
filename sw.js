@@ -1,16 +1,16 @@
 /* © 2026 Emmanuel Francis — GlucoThali. All rights reserved. Do not copy or reuse without written permission. Contact: emmanuelfrancis2909@gmail.com */
-const CACHE = 'glucothali-v38';
+const CACHE = 'glucothali-v39';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=49',
-  './data.js?v=49',
-  './engine.js?v=49',
-  './card.js?v=49',
-  './app.js?v=49',
-  './gt3d.js?v=49',
+  './styles.css?v=50',
+  './data.js?v=50',
+  './engine.js?v=50',
+  './card.js?v=50',
+  './app.js?v=50',
+  './gt3d.js?v=50',
   './three.module.min.js',
-  './site-config.js?v=49',
+  './site-config.js?v=50',
   './privacy.html',
   './terms.html',
   './manifest.webmanifest',
@@ -31,7 +31,6 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
-  // The APK is large and changes with each build. Never serve it from cache.
   if (url.pathname.endsWith('.apk')) return;
   // Network first for pages, so updates show at once. Cache is the offline fallback.
   if (e.request.mode === 'navigate') {

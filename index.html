@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GlucoThali by Emmanuel Francis — See how your meal hits your blood sugar</title>
   <meta name="author" content="Emmanuel Francis">
-  <meta name="description" content="Snap a photo of your plate or pick any meal from 1011 dishes, drinks and snacks, or add your own food. See carbs, calories, protein, fibre and sugar, your estimated 2-hour blood sugar curve, and swaps to flatten the spike. Created by Emmanuel Francis.">
+  <meta name="description" content="Snap a photo of your plate or pick any meal from 1,831 dishes, drinks and snacks, or add your own food. See carbs, calories, protein, fibre and sugar, your estimated 2-hour blood sugar curve, and swaps to flatten the spike. Created by Emmanuel Francis.">
   <meta name="theme-color" content="#0f766e">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icon-180.png">
@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800;9..144,900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=49">
+  <link rel="stylesheet" href="styles.css?v=50">
 </head>
 <body>
   <div class="bg-decor" aria-hidden="true">
@@ -60,12 +60,12 @@
         <div class="hero-cta">
           <a class="btn primary" href="#photo">📷 Photo your plate</a>
           <a class="btn ghost" href="#builder">Build your thali <span aria-hidden="true">→</span></a>
-          <a class="btn ghost" href="GlucoThali.apk" download="GlucoThali.apk">📱 Get the Android app</a>
+          <a class="btn ghost" href="#guide" id="btnAndroid">📱 Get the Android app</a>
           <a class="btn ghost" href="#guide" id="btnIphone">🍎 Get the iPhone app</a>
         </div>
         <ul class="hero-stats">
-          <li><b id="statDishes">1011</b><span>dishes, drinks &amp; snacks</span></li>
-          <li><b>38</b><span>kitchens &amp; groups</span></li>
+          <li><b id="statDishes">1,831</b><span>dishes, drinks &amp; snacks</span></li>
+          <li><b id="statGroups">54</b><span>kitchens &amp; groups</span></li>
           <li><b>2 hrs</b><span>sugar forecast</span></li>
           <li><b>10 sec</b><span>share card</span></li>
         </ul>
@@ -340,7 +340,7 @@
       <div class="section-head">
         <span class="eyebrow"><span class="dot"></span> User guide</span>
         <h2 class="section-title" id="guideTitle">How to use <span class="hl">GlucoThali.</span></h2>
-        <p class="section-lede">It takes about 30 seconds. Use it the same way on the website, the Android app and the iPhone home screen app. No sign-up. No ads.</p>
+        <p class="section-lede">It takes about 30 seconds. Use it the same way on the website and in the installed app (Android or iPhone). No sign-up. No ads.</p>
       </div>
       <details class="fold"><summary>Open the 3-step user guide</summary>
       <div class="guide-grid">
@@ -465,10 +465,10 @@
       <p>See your thali before you eat it.</p>
       <p class="footer-credit">Created by <b>Emmanuel Francis</b></p>
     </div>
-    <p class="footer-note">Educational estimates only · Not medical advice · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="GlucoThali.apk" download="GlucoThali.apk">Android app</a> · <a href="#guide" class="footer-link" id="footerIphone">iPhone app</a> · Made with 🧡 for kitchens everywhere</p>
+    <p class="footer-note">Educational estimates only · Not medical advice · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="#guide" class="footer-link" id="footerAndroid">Android app</a> · <a href="#guide" class="footer-link" id="footerIphone">iPhone app</a> · Made with 🧡 for kitchens everywhere</p>
     <details class="fold small install-steps"><summary>How to install the app (Android and iPhone)</summary>
-      <p><b>Android:</b> tap “Android app” to download GlucoThali.apk, open the file, and if Android asks, allow “Install unknown apps” for your browser, then tap Install. You can also open the site in Chrome, tap the menu (3 dots), then “Install app” or “Add to Home screen”. The app is not on Google Play yet.</p>
-      <p><b>iPhone:</b> open the site in Safari, tap Share, then “Add to Home Screen”, then Add. Apple does not allow a direct app file from a website.</p>
+      <p><b>Android:</b> open the site in Chrome, tap the menu (3 dots), then “Install app” or “Add to Home screen”, then Install. It runs full screen like an app and works offline. It is not on Google Play yet.</p>
+      <p><b>iPhone:</b> open the site in Safari, tap Share, then “Add to Home Screen”, then Add. It runs full screen like an app and works offline. It is not on the App Store yet.</p>
     </details>
     <p class="footer-copy">© 2026 Emmanuel Francis. All rights reserved. <a href="terms.html#copyright">Copyright &amp; use</a> — want to use the code or data? Ask first: <a href="mailto:emmanuelfrancis2909@gmail.com?subject=GlucoThali%20code%20permission">emmanuelfrancis2909@gmail.com</a></p>
   </footer>
@@ -483,11 +483,11 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=49"></script>
-  <script src="engine.js?v=49"></script>
-  <script src="card.js?v=49"></script>
-  <script src="site-config.js?v=49"></script>
-  <script src="app.js?v=49"></script>
-  <script type="module" src="gt3d.js?v=49"></script>
+  <script src="data.js?v=50"></script>
+  <script src="engine.js?v=50"></script>
+  <script src="card.js?v=50"></script>
+  <script src="site-config.js?v=50"></script>
+  <script src="app.js?v=50"></script>
+  <script type="module" src="gt3d.js?v=50"></script>
 </body>
 </html>
